@@ -1,0 +1,232 @@
+const timerDisplay = document.getElementById('timer');
+const questionDisplay = document.getElementById('question');
+const answerInput = document.getElementById('answer');
+const startButton = document.getElementById('startButton');
+const bestScoreDisplay = document.getElementById('bestScoreDisplay');
+const tableSelect = document.getElementById('tableNumber');
+const historyList = document.getElementById('historyList');
+const clearHistoryButton = document.getElementById('clearHistory');
+const catDisplay = document.getElementById('catDisplay');
+
+let startTime = null;
+let timeElapsed = 0;
+let timerId = null;
+let currentAnswer = null;
+let usedMultipliers = new Set();
+let currentMultiplier = null;
+
+// Load best score and history when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    loadBestScore();
+    loadHistory();
+});
+
+// Fetch a random cat picture
+async function fetchCatPicture() {
+    try {
+        catDisplay.innerHTML = '<div class="cat-loading">Loading your celebration cat...</div>';
+        const response = await fetch('https://api.thecatapi.com/v1/images/search');
+        const [data] = await response.json();
+        const img = document.createElement('img');
+        img.src = data.url;
+        img.className = 'cat-image';
+        img.alt = 'Celebration cat';
+        catDisplay.innerHTML = '';
+        catDisplay.appendChild(img);
+    } catch (error) {
+        catDisplay.innerHTML = '<div class="cat-loading">Failed to load cat picture 😿</div>';
+    }
+}
+
+// Reset cat display
+function resetCatDisplay() {
+    catDisplay.innerHTML = '<div class="cat-loading">Complete the table to see a cat!</div>';
+}
+
+// Clear history button handler
+clearHistoryButton.addEventListener('click', () => {
+    if (confirm('Are you sure you want to clear all history?')) {
+        localStorage.removeItem('multiplicationHistory');
+        loadHistory();
+    }
+});
+
+// Generate a random multiplication question
+function generateQuestion() {
+    const selectedTable = parseInt(tableSelect.value);
+    
+    // If we've used all multipliers and all answers were correct, end the game
+    if (usedMultipliers.size >= 12) {
+        return false;
+    }
+    
+    // If we have a current multiplier (wrong answer), use it again
+    // Otherwise, generate a new one
+    if (!currentMultiplier || usedMultipliers.has(currentMultiplier)) {
+        do {
+            currentMultiplier = Math.floor(Math.random() * 12) + 1;
+        } while (usedMultipliers.has(currentMultiplier));
+    }
+    
+    currentAnswer = selectedTable * currentMultiplier;
+    questionDisplay.textContent = `${selectedTable} × ${currentMultiplier} = ?`;
+    return true;
+}
+
+// Start the game
+function startGame() {
+    // Reset everything
+    startTime = Date.now();
+    timeElapsed = 0;
+    usedMultipliers.clear();
+    currentMultiplier = null;
+    resetCatDisplay();
+    
+    // Enable input and generate first question
+    answerInput.disabled = false;
+    answerInput.value = '';
+    answerInput.focus();
+    generateQuestion();
+    
+    // Start timer
+    timerId = setInterval(() => {
+        timeElapsed = Math.floor((Date.now() - startTime) / 1000);
+        timerDisplay.textContent = `Time: ${timeElapsed}s`;
+    }, 100);
+    
+    // Disable start button during game
+    startButton.disabled = true;
+}
+
+// End the game
+function endGame(wasError = false) {
+    clearInterval(timerId);
+    answerInput.disabled = true;
+    startButton.disabled = false;
+    const finalTime = Math.floor((Date.now() - startTime) / 1000);
+    
+    if (wasError) {
+        questionDisplay.textContent = `Mistake! The correct answer was ${currentAnswer}. Try again!`;
+        resetCatDisplay();
+        setTimeout(() => {
+            startButton.click();
+        }, 2000);
+    } else {
+        const message = `Perfect! Time taken: `;
+        questionDisplay.innerHTML = `${message}<span class="blink-time">${finalTime}s</span>`;
+        fetchCatPicture();
+        // Save to history and check best score only on successful completion
+        saveToHistory(finalTime);
+        checkAndSaveBestScore(finalTime);
+    }
+    startButton.textContent = 'Play Again';
+}
+
+// Save game result to history
+function saveToHistory(finalTime) {
+    const history = JSON.parse(localStorage.getItem('multiplicationHistory') || '[]');
+    const result = {
+        date: new Date().toISOString(),
+        table: parseInt(tableSelect.value),
+        time: finalTime,
+        perfect: true
+    };
+    
+    history.unshift(result);
+    if (history.length > 10) history.pop();
+    localStorage.setItem('multiplicationHistory', JSON.stringify(history));
+    loadHistory();
+}
+
+// Load and display history
+function loadHistory() {
+    const history = JSON.parse(localStorage.getItem('multiplicationHistory') || '[]');
+    historyList.innerHTML = '';
+    
+    history.forEach(result => {
+        const li = document.createElement('li');
+        li.textContent = `Table ${result.table}: ${result.time}s - ${new Date(result.date).toLocaleDateString()}`;
+        historyList.appendChild(li);
+    });
+}
+
+// Check and save best score
+function checkAndSaveBestScore(time) {
+    const table = parseInt(tableSelect.value);
+    const key = `bestScore_table${table}`;
+    const currentBest = JSON.parse(localStorage.getItem(key) || '{"time": Infinity}');
+    
+    if (time < currentBest.time) {
+        const newBest = { time };
+        localStorage.setItem(key, JSON.stringify(newBest));
+        loadBestScore();
+    }
+}
+
+// Load and display best score
+function loadBestScore() {
+    const table = parseInt(tableSelect.value);
+    const key = `bestScore_table${table}`;
+    const bestScore = JSON.parse(localStorage.getItem(key) || '{"time": "-"}');
+    bestScoreDisplay.textContent = bestScore.time === Infinity ? 
+        'No best score yet' : 
+        `Best time: ${bestScore.time}s`;
+}
+
+// Create spark animation
+function createSparks(x, y) {
+    const numSparks = 8;
+    for (let i = 0; i < numSparks; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        
+        // Random size between 5 and 15 pixels
+        const size = Math.random() * 10 + 5;
+        spark.style.width = `${size}px`;
+        spark.style.height = `${size}px`;
+        
+        // Position around the center point
+        const angle = (i / numSparks) * 360;
+        const distance = Math.random() * 30 + 20;
+        spark.style.left = `${x + Math.cos(angle * Math.PI / 180) * distance}px`;
+        spark.style.top = `${y + Math.sin(angle * Math.PI / 180) * distance}px`;
+        
+        document.body.appendChild(spark);
+        
+        // Remove the spark element after animation completes
+        spark.addEventListener('animationend', () => spark.remove());
+    }
+}
+
+// Check answer when Enter is pressed
+answerInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && !answerInput.disabled) {
+        const userAnswer = parseInt(answerInput.value);
+        
+        if (userAnswer === currentAnswer) {
+            // Create sparks around the answer input
+            const rect = answerInput.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            createSparks(x, y);
+            
+            // Add the current multiplier to used set
+            usedMultipliers.add(currentMultiplier);
+            
+            // Clear input and generate new question
+            answerInput.value = '';
+            
+            // If no more questions, end game
+            if (!generateQuestion()) {
+                endGame();
+            }
+        } else {
+            answerInput.value = '';
+            answerInput.classList.add('shake');
+            setTimeout(() => answerInput.classList.remove('shake'), 500);
+        }
+    }
+});
+
+// Start button click handler
+startButton.addEventListener('click', startGame);
