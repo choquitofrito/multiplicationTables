@@ -26,6 +26,7 @@ async function fetchCatPicture() {
     try {
         catDisplay.innerHTML = '<div class="cat-loading">Loading your celebration cat...</div>';
         const response = await fetch('https://api.thecatapi.com/v1/images/search');
+        // const response = await fetch('https://dog.ceo/api/breeds/image/random');
         const [data] = await response.json();
         const img = document.createElement('img');
         img.src = data.url;
@@ -230,3 +231,48 @@ answerInput.addEventListener('keypress', (e) => {
 
 // Start button click handler
 startButton.addEventListener('click', startGame);
+
+// Chibi animals data
+const chibiAnimals = [
+    { emoji: '🐱', alt: 'Cute Cat' },
+    { emoji: '🐰', alt: 'Cute Bunny' },
+    { emoji: '🐼', alt: 'Cute Panda' },
+    { emoji: '🐹', alt: 'Cute Hamster' },
+    { emoji: '🐧', alt: 'Cute Penguin' }
+];
+
+// Function to create and animate a random chibi animal
+function showRandomChibiAnimal() {
+    const footer = document.querySelector('.footer');
+    const animal = chibiAnimals[Math.floor(Math.random() * chibiAnimals.length)];
+    
+    const chibiElement = document.createElement('div');
+    chibiElement.textContent = animal.emoji;
+    chibiElement.className = 'chibi-animal';
+    chibiElement.setAttribute('aria-label', animal.alt);
+    
+    // Random position along the footer
+    const randomX = Math.random() * (window.innerWidth - 100);
+    chibiElement.style.left = `${randomX}px`;
+    
+    footer.appendChild(chibiElement);
+    
+    // Remove the element after animation ends
+    chibiElement.addEventListener('animationend', () => {
+        chibiElement.remove();
+    });
+}
+
+// Start showing random chibi animals
+function startChibiAnimations() {
+    // Show first animal immediately
+    showRandomChibiAnimal();
+    
+    // Show random animals periodically
+    setInterval(() => {
+        showRandomChibiAnimal();
+    }, Math.random() * 5000 + 10000); // Random interval between 10-15 seconds
+}
+
+// Start the animations when the page loads
+window.addEventListener('load', startChibiAnimations);
