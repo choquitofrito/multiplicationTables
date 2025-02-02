@@ -130,7 +130,7 @@ function endGame(wasError = false) {
         saveToHistory(finalTime);
         fetchPicture();
         createSparks(window.innerWidth / 2, window.innerHeight / 2);
-        showRandomChibiAnimal();
+        showRandomThemedElement();
     }
 }
 
@@ -316,47 +316,77 @@ restartButton.addEventListener('click', () => {
 // Start button click handler
 startButton.addEventListener('click', startGame);
 
-// Chibi animals data
-const chibiAnimals = [
-    { emoji: '🐱', alt: 'Cute Cat' },
-    { emoji: '🐰', alt: 'Cute Bunny' },
-    { emoji: '🐼', alt: 'Cute Panda' },
-    { emoji: '🐹', alt: 'Cute Hamster' },
-    { emoji: '🐧', alt: 'Cute Penguin' }
-];
+// Theme data
+const themeElements = {
+    chibi: [
+        { emoji: '🐱', alt: 'Cute Cat' },
+        { emoji: '🐰', alt: 'Cute Bunny' },
+        { emoji: '🐼', alt: 'Cute Panda' },
+        { emoji: '🐹', alt: 'Cute Hamster' },
+        { emoji: '🐧', alt: 'Cute Penguin' }
+    ],
+    soccer: [
+        { emoji: '⚽', alt: 'Soccer Ball' },
+        { emoji: '🥅', alt: 'Goal Net' },
+        { emoji: '👟', alt: 'Soccer Boot' },
+        { emoji: '🏆', alt: 'Trophy' },
+        { emoji: '🧤', alt: 'Goalkeeper Gloves' }
+    ],
+    space: [
+        { emoji: '🚀', alt: 'Rocket' },
+        { emoji: '🛸', alt: 'UFO' },
+        { emoji: '🌟', alt: 'Star' },
+        { emoji: '🌍', alt: 'Earth' },
+        { emoji: '👨‍🚀', alt: 'Astronaut' }
+    ]
+};
 
-// Function to create and animate a random chibi animal
-function showRandomChibiAnimal() {
+// Current theme (can be changed)
+let currentTheme = 'chibi';
+
+// Function to set the current theme
+function setTheme(themeName) {
+    if (themeElements[themeName]) {
+        currentTheme = themeName;
+        // You might want to trigger other theme-related changes here
+        return true;
+    }
+    return false;
+}
+
+// Function to create and animate a random themed element
+function showRandomThemedElement() {
     const footer = document.querySelector('.footer');
-    const animal = chibiAnimals[Math.floor(Math.random() * chibiAnimals.length)];
+    const elements = themeElements[currentTheme];
+    const element = elements[Math.floor(Math.random() * elements.length)];
     
-    const chibiElement = document.createElement('div');
-    chibiElement.textContent = animal.emoji;
-    chibiElement.className = 'chibi-animal';
-    chibiElement.setAttribute('aria-label', animal.alt);
+    const themedElement = document.createElement('div');
+    themedElement.textContent = element.emoji;
+    themedElement.className = `themed-element ${currentTheme}-element`;
+    themedElement.setAttribute('aria-label', element.alt);
     
     // Random position along the footer
     const randomX = Math.random() * (window.innerWidth - 100);
-    chibiElement.style.left = `${randomX}px`;
+    themedElement.style.left = `${randomX}px`;
     
-    footer.appendChild(chibiElement);
+    footer.appendChild(themedElement);
     
     // Remove the element after animation ends
-    chibiElement.addEventListener('animationend', () => {
-        chibiElement.remove();
+    themedElement.addEventListener('animationend', () => {
+        themedElement.remove();
     });
 }
 
-// Start showing random chibi animals
-function startChibiAnimations() {
-    // Show first animal immediately
-    showRandomChibiAnimal();
+// Start showing random themed elements
+function startThemeAnimations() {
+    // Show first element immediately
+    showRandomThemedElement();
     
-    // Show random animals periodically
+    // Show random elements periodically
     setInterval(() => {
-        showRandomChibiAnimal();
+        showRandomThemedElement();
     }, Math.random() * 5000 + 10000); // Random interval between 10-15 seconds
 }
 
 // Start the animations when the page loads
-window.addEventListener('load', startChibiAnimations);
+window.addEventListener('load', startThemeAnimations);
