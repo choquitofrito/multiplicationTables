@@ -12,6 +12,8 @@ const progressBar = document.querySelector('.progressFill');
 const progressText = document.querySelector('.progressText');
 const feedbackEmoji = document.querySelector('.feedbackEmoji');
 const toggleSoundButton = document.getElementById('toggleSound');
+const themeSelector = document.getElementById('themeSelector');
+const themeStylesheet = document.getElementById('theme-stylesheet');
 
 let startTime = null;
 let timeElapsed = 0;
@@ -325,33 +327,24 @@ const themeElements = {
         { emoji: '🐹', alt: 'Cute Hamster' },
         { emoji: '🐧', alt: 'Cute Penguin' }
     ],
-    soccer: [
-        { emoji: '⚽', alt: 'Soccer Ball' },
-        { emoji: '🥅', alt: 'Goal Net' },
-        { emoji: '👟', alt: 'Soccer Boot' },
-        { emoji: '🏆', alt: 'Trophy' },
-        { emoji: '🧤', alt: 'Goalkeeper Gloves' }
-    ],
     space: [
-        { emoji: '🚀', alt: 'Rocket' },
-        { emoji: '🛸', alt: 'UFO' },
-        { emoji: '🌟', alt: 'Star' },
-        { emoji: '🌍', alt: 'Earth' },
-        { emoji: '👨‍🚀', alt: 'Astronaut' }
+        { emoji: '🚀', alt: 'Rocket Ship' },
+        { emoji: '👽', alt: 'Alien' },
+        { emoji: '🌠', alt: 'Galaxy' },
+        { emoji: '🌌', alt: 'Stars' },
+        { emoji: '🛰️', alt: 'Satellite' }
     ]
+
 };
 
 // Current theme (can be changed)
-let currentTheme = 'chibi';
+let currentTheme = 'space';
 
 // Function to set the current theme
-function setTheme(themeName) {
-    if (themeElements[themeName]) {
-        currentTheme = themeName;
-        // You might want to trigger other theme-related changes here
-        return true;
-    }
-    return false;
+function setTheme(theme) {
+    document.body.classList.remove('chibi-theme', 'space-theme', 'nature-theme');
+    document.body.classList.add(`${theme}-theme`);
+    localStorage.setItem('theme', theme);
 }
 
 // Function to create and animate a random themed element
@@ -387,6 +380,24 @@ function startThemeAnimations() {
         showRandomThemedElement();
     }, Math.random() * 5000 + 10000); // Random interval between 10-15 seconds
 }
+
+// Theme switching functionality
+function switchTheme(theme) {
+    themeStylesheet.href = theme === 'chibi' ? 'themes/chibi-theme.css' : `themes/${theme}-theme.css`;
+    currentTheme = theme; // Update the current theme
+    setTheme(theme);
+    localStorage.setItem('selectedTheme', theme);
+}
+
+// Initialize theme from localStorage or default to chibi
+const savedTheme = localStorage.getItem('selectedTheme') || 'space';
+themeSelector.value = savedTheme;
+switchTheme(savedTheme);
+
+// Listen for theme changes
+themeSelector.addEventListener('change', (e) => {
+    switchTheme(e.target.value);
+});
 
 // Start the animations when the page loads
 window.addEventListener('load', startThemeAnimations);

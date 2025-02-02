@@ -5,14 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multiplication Tables ✨</title>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- <link rel="stylesheet" href="soccer-styles.css"> -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="./themes/chibi-theme.css" id="theme-stylesheet">
 </head>
 <body>
     <div class="container">
         <h1>Multiplication Tables ✨</h1>
+        <div class="theme-select">
+            <label for="themeSelector">Choose your theme! 🎨</label>
+            <select id="themeSelector">
+                <option value="chibi">Chibi Theme</option>
+                <option value="space">Space Theme</option>
+                <option value="nature">Nature Theme</option>
+            </select>
+        </div>
         <div class="table-select">
-            <label for="tableNumber">Choose your magic number! ✨</label>
+            <label for="tableNumber">Choose your number! ✨</label>
             <select id="tableNumber">
                 <option value="1">1 Times Table</option>
                 <option value="2">2 Times Table</option>
@@ -36,7 +44,7 @@
                 <div class="progressFill"></div>
             </div>
         </div>
-        <div id="question">Press Start to begin! 💖</div>
+        <div id="question">Press Start to begin!</div>
         <div class="row">
             <button id="startButton">Start ✨</button>
             <button id="restartButton" style="display: none;">Restart 🔄</button>
