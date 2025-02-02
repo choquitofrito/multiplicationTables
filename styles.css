@@ -22,6 +22,7 @@
     --subheading-decoration: "🌸";
 }
 
+/* Base styles */
 body {
     font-family: var(--main-font);
     max-width: 1200px;
@@ -36,6 +37,264 @@ body {
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
+}
+
+/* Container styles */
+.container {
+    background-color: var(--container-bg);
+    padding: var(--container-padding);
+    border-radius: var(--container-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex: 2;
+    border: 3px solid var(--border-color);
+}
+
+.history-container, .cat-container {
+    background-color: var(--container-bg);
+    padding: 20px;
+    border-radius: var(--container-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex: 1;
+    min-width: 300px;
+    align-self: flex-start;
+    position: sticky;
+    top: 20px;
+    border: 3px solid var(--border-color);
+    text-align: center;
+}
+
+/* Typography */
+h1, h2 {
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: var(--heading-shadow);
+}
+
+h1::before, h1::after {
+    content: var(--heading-decoration);
+    margin: 0 10px;
+}
+
+h2::before, h2::after {
+    content: var(--subheading-decoration);
+    margin: 0 10px;
+}
+
+/* Game elements */
+#timer {
+    font-size: 24px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 1px 1px 0 var(--primary-lighter);
+}
+
+#question {
+    font-size: 32px;
+    margin: 20px 0;
+    color: var(--text-color);
+    text-align: center;
+    background-color: var(--primary-lighter);
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px dashed var(--border-color);
+}
+
+.table-select {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.table-select select {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    background-color: white;
+    color: var(--text-color);
+    font-family: var(--main-font);
+}
+
+/* Input styles */
+#answer {
+    font-size: 24px;
+    padding: 10px;
+    width: 120px;
+    text-align: center;
+    margin: 10px;
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    background-color: white;
+    color: var(--text-color);
+    font-family: var(--main-font);
+}
+
+#answer:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--border-color);
+}
+
+/* Button styles */
+button {
+    font-size: 20px;
+    padding: 12px 30px;
+    background-color: var(--primary-light);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: var(--main-font);
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin: 10px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Layout helpers */
+.row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* History styles */
+#historyList {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#historyList li {
+    padding: 10px;
+    margin: 5px 0;
+    background-color: var(--primary-lighter);
+    border-radius: 10px;
+    color: var(--text-color);
+}
+
+/* Sound control */
+.sound-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.icon-button {
+    font-size: 24px;
+    padding: 10px 20px;
+    background-color: var(--container-bg);
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.icon-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    background-color: var(--primary-lighter);
+}
+
+.icon-button:active {
+    transform: scale(0.95);
+}
+
+/* Cat display */
+.cat-container img {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-top: 10px;
+}
+
+/* Keyboard shortcuts info */
+.keyboard-shortcuts {
+    text-align: center;
+    color: var(--text-color);
+    margin-top: 20px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Progress bar */
+.progress-container {
+    width: 100%;
+    height: 20px;
+    background-color: var(--primary-lighter);
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--primary-light);
+    transition: width 0.3s ease;
+    border-radius: 10px;
+}
+
+.progress-text {
+    text-align: center;
+    color: var(--text-color);
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* Feedback emoji */
+.feedback-emoji {
+    font-size: 40px;
+    text-align: center;
+    height: 50px;
+    margin: 10px 0;
+}
+
+/* Clear history button */
+.clear-history {
+    background-color: var(--primary-lighter);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+    margin-top: 20px;
+}
+
+.clear-history:hover {
+    background-color: var(--primary-light);
+    color: white;
+}
+
+/* Animations */
+@keyframes sparkle {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1) rotate(180deg); opacity: 1; }
+    100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+.spark {
+    position: absolute;
+    pointer-events: none;
+    background-color: var(--primary-light);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: sparkle 0.8s ease-in-out forwards;
 }
 
 .main-container {
