@@ -2,6 +2,7 @@ const timerDisplay = document.getElementById('timer');
 const questionDisplay = document.getElementById('question');
 const answerInput = document.getElementById('answer');
 const startButton = document.getElementById('startButton');
+const restartButton = document.getElementById('restartButton');
 const bestScoreDisplay = document.getElementById('bestScoreDisplay');
 const tableSelect = document.getElementById('tableNumber');
 const historyList = document.getElementById('historyList');
@@ -76,51 +77,41 @@ function generateQuestion() {
 
 // Start the game
 function startGame() {
-    // Reset everything
-    startTime = Date.now();
+    startTime = new Date();
     timeElapsed = 0;
     usedMultipliers.clear();
-    currentMultiplier = null;
-    resetCatDisplay();
-    
-    // Enable input and generate first question
     answerInput.disabled = false;
     answerInput.value = '';
     answerInput.focus();
-    generateQuestion();
+    startButton.style.display = 'none';
+    restartButton.style.display = 'block';
     
     // Start timer
     timerId = setInterval(() => {
-        timeElapsed = Math.floor((Date.now() - startTime) / 1000);
+        timeElapsed = Math.floor((new Date() - startTime) / 1000);
         timerDisplay.textContent = `Time: ${timeElapsed}s`;
-    }, 100);
-    
-    // Disable start button during game
-    startButton.disabled = true;
+    }, 1000);
+
+    generateQuestion();
+    resetCatDisplay();
 }
 
 // End the game
 function endGame(wasError = false) {
     clearInterval(timerId);
     answerInput.disabled = true;
-    startButton.disabled = false;
-    const finalTime = Math.floor((Date.now() - startTime) / 1000);
+    startButton.style.display = 'block';
+    restartButton.style.display = 'none';
     
-    if (wasError) {
-        questionDisplay.textContent = `Mistake! The correct answer was ${currentAnswer}. Try again!`;
-        resetCatDisplay();
-        setTimeout(() => {
-            startButton.click();
-        }, 2000);
-    } else {
-        const message = `Perfect! Time taken: `;
-        questionDisplay.innerHTML = `${message}<span class="blink-time">${finalTime}s</span>`;
-        fetchCatPicture();
-        // Save to history and check best score only on successful completion
-        saveToHistory(finalTime);
+    if (!wasError) {
+        const finalTime = timeElapsed;
+        questionDisplay.textContent = `Amazing! You completed the ${tableSelect.value} times table in ${finalTime} seconds! 🎉`;
         checkAndSaveBestScore(finalTime);
+        saveToHistory(finalTime);
+        fetchCatPicture();
+        createSparks(window.innerWidth / 2, window.innerHeight / 2);
+        showRandomChibiAnimal();
     }
-    startButton.textContent = 'Play Again';
 }
 
 // Save game result to history
@@ -227,6 +218,30 @@ answerInput.addEventListener('keypress', (e) => {
             setTimeout(() => answerInput.classList.remove('shake'), 500);
         }
     }
+});
+
+// Table selection change handler
+tableSelect.addEventListener('change', () => {
+    loadBestScore();
+    // End any ongoing game when table changes
+    if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+    }
+    startButton.disabled = false;
+    answerInput.disabled = true;
+    answerInput.value = '';
+    usedMultipliers.clear();
+    currentMultiplier = null;
+    questionDisplay.textContent = 'Press Start to begin! 💖';
+    timerDisplay.textContent = 'Time: 0s';
+    resetCatDisplay();
+});
+
+// Add restart button handler
+restartButton.addEventListener('click', () => {
+    clearInterval(timerId);
+    startGame();
 });
 
 // Start button click handler
