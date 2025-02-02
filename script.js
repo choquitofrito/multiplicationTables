@@ -25,8 +25,8 @@ let wrongSound = null;
 
 // Try to load sound effects
 try {
-    correctSound = new Audio('correct.mp3');
-    wrongSound = new Audio('wrong.mp3');
+    correctSound = new Audio('./sounds/correct.mp3');
+    wrongSound = new Audio('./sounds/wrong.mp3');
 } catch (error) {
     console.log('Sound effects could not be loaded');
     soundEnabled = false;
@@ -166,10 +166,19 @@ function loadHistory() {
 function checkAndSaveBestScore(time) {
     const table = parseInt(tableSelect.value);
     const key = `bestScore_table${table}`;
-    const currentBest = JSON.parse(localStorage.getItem(key) || '{"time": Infinity}');
+    let currentBest = Number.MAX_VALUE;
+    try {
+        const stored = localStorage.getItem(key);
+        if (stored) {
+            const data = JSON.parse(stored);
+            currentBest = data.time;
+        }
+    } catch (error) {
+        console.log('Error loading best score:', error);
+    }
     
-    if (time < currentBest.time) {
-        const newBest = { time };
+    if (time < currentBest) {
+        const newBest = { time: time };
         localStorage.setItem(key, JSON.stringify(newBest));
         loadBestScore();
     }
@@ -179,10 +188,18 @@ function checkAndSaveBestScore(time) {
 function loadBestScore() {
     const table = parseInt(tableSelect.value);
     const key = `bestScore_table${table}`;
-    const bestScore = JSON.parse(localStorage.getItem(key) || '{"time": "-"}');
-    bestScoreDisplay.textContent = bestScore.time === Infinity ? 
-        'No best score yet' : 
-        `Best time: ${bestScore.time}s`;
+    try {
+        const stored = localStorage.getItem(key);
+        if (stored) {
+            const data = JSON.parse(stored);
+            bestScoreDisplay.textContent = `Best Score: ${data.time}s`;
+        } else {
+            bestScoreDisplay.textContent = 'Best Score: -';
+        }
+    } catch (error) {
+        console.log('Error loading best score:', error);
+        bestScoreDisplay.textContent = 'Best Score: -';
+    }
 }
 
 // Create spark animation

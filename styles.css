@@ -230,6 +230,34 @@ button {
     margin: 0;
 }
 
+.sound-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.icon-button {
+    font-size: 24px;
+    padding: 10px 20px;
+    background-color: var(--container-bg);
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.icon-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    background-color: var(--primary-lighter);
+}
+
+.icon-button:active {
+    transform: scale(0.95);
+}
+
 /* Animation effects */
 @keyframes sparkle {
     0% { transform: scale(0) rotate(0deg); opacity: 0; }
