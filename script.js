@@ -8,9 +8,9 @@ const tableSelect = document.getElementById('tableNumber');
 const historyList = document.getElementById('historyList');
 const clearHistoryButton = document.getElementById('clearHistory');
 const imgDisplay = document.getElementById('imgDisplay');
-const progressBar = document.querySelector('.progress-fill');
-const progressText = document.querySelector('.progress-text');
-const feedbackEmoji = document.querySelector('.feedback-emoji');
+const progressBar = document.querySelector('.progressFill');
+const progressText = document.querySelector('.progressText');
+const feedbackEmoji = document.querySelector('.feedbackEmoji');
 const toggleSoundButton = document.getElementById('toggleSound');
 
 let startTime = null;
@@ -42,8 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
     loadHistory();
 });
 
-// Fetch a random cat picture
-async function fetchCatPicture() {
+// Fetch a random image picture
+async function fetchPicture() {
     try {
         imgDisplay.innerHTML = '<div class="image-loading">Loading your celebration picture...</div>';
         const response = await fetch('https://api.thecatapi.com/v1/images/search');
@@ -51,17 +51,17 @@ async function fetchCatPicture() {
         const [data] = await response.json();
         const img = document.createElement('img');
         img.src = data.url;
-        img.className = 'cat-image';
-        img.alt = 'Celebration cat';
+        img.className = 'image-image';
+        img.alt = 'Celebration image';
         imgDisplay.innerHTML = '';
         imgDisplay.appendChild(img);
     } catch (error) {
-        imgDisplay.innerHTML = '<div class="image-loading">Failed to load cat picture 😿</div>';
+        imgDisplay.innerHTML = '<div class="image-loading">Failed to load image picture 😿</div>';
     }
 }
 
-// Reset cat display
-function resetimgDisplay() {
+// Reset image display
+function resetImgDisplay() {
     imgDisplay.innerHTML = '<div class="image-loading">Complete the table to see a picture!</div>';
 }
 
@@ -113,7 +113,7 @@ function startGame() {
     }, 1000);
 
     generateQuestion();
-    resetimgDisplay();
+    resetImgDisplay();
 }
 
 // End the game
@@ -128,7 +128,7 @@ function endGame(wasError = false) {
         questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
         checkAndSaveBestScore(finalTime);
         saveToHistory(finalTime);
-        fetchCatPicture();
+        fetchPicture();
         createSparks(window.innerWidth / 2, window.innerHeight / 2);
         showRandomChibiAnimal();
     }
@@ -304,7 +304,7 @@ tableSelect.addEventListener('change', () => {
     currentMultiplier = null;
     questionDisplay.textContent = 'Press Start to begin! 💖';
     timerDisplay.textContent = 'Time: 0s';
-    resetimgDisplay();
+    resetImgDisplay();
 });
 
 // Add restart button handler

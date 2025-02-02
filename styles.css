@@ -8,6 +8,8 @@
     --text-color: #ec407a;
     --container-bg: rgba(255, 255, 255, 0.95);
     --border-color: #f48fb1;
+    --danger-color: #f44336;
+    --danger-dark: #b71c1c;
     
     /* Typography */
     --main-font: 'Quicksand', sans-serif;
@@ -157,28 +159,28 @@ h2::before, h2::after {
 #restartButton {
     font-size: 20px;
     padding: 12px 30px;
-    background-color: #f44336;
+    background-color: var(--danger-color);
     color: white;
     border: none;
     border-radius: 25px;
     cursor: pointer;
     margin: 20px auto;
     display: block;
-    font-family: 'Quicksand', sans-serif;
+    font-family: var(--main-font);
     font-weight: 700;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 0 #b71c1c;
+    box-shadow: 0 4px 0 var(--danger-dark);
 }
 
 #restartButton:hover {
-    background-color: #e91e63;
+    background-color: var(--primary-color);
     transform: translateY(-2px);
-    box-shadow: 0 6px 0 #b71c1c;
+    box-shadow: 0 6px 0 var(--danger-dark);
 }
 
 #restartButton:active {
     transform: translateY(2px);
-    box-shadow: 0 2px 0 #b71c1c;
+    box-shadow: 0 2px 0 var(--danger-dark);
 }
 
 .table-select {
@@ -231,7 +233,7 @@ h2::before, h2::after {
 
 .clear-history {
     padding: 10px 20px;
-    background-color: #f44336;
+    background-color: var(--danger-color);
     color: white;
     border: none;
     border-radius: 15px;
@@ -242,7 +244,7 @@ h2::before, h2::after {
     font-weight: 500;
 }
 
-.cat-image {
+.image-image {
     width: 100%;
     height: 300px;
     object-fit: cover;
@@ -342,9 +344,8 @@ h2::before, h2::after {
 
 .progress-fill {
     height: 100%;
-    background-color: var(--primary-light);
+    background-color: var(--primary-color);
     transition: width 0.3s ease;
-    border-radius: 10px;
 }
 
 .progress-text {
@@ -611,11 +612,11 @@ button {
     color: var(--text-color);
 }
 
-.cat-container {
+.image-container {
     margin-top: 20px;
 }
 
-.cat-image {
+.image-image {
     width: 100%;
     height: 300px;
     object-fit: cover;
@@ -707,4 +708,36 @@ button {
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+#progressBar {
+    margin: 20px 0;
+}
+
+.progressText {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.progressContainer {
+    width: 100%;
+    height: 20px;
+    background-color: var(--primary-lighter);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.feedbackEmoji {
+    font-size: 40px;
+    text-align: center;
+    min-height: 50px;
+    animation: bounce 0.5s ease;
 }
