@@ -20,8 +20,21 @@ let currentAnswer = null;
 let usedMultipliers = new Set();
 let currentMultiplier = null;
 let soundEnabled = true;
-let correctSound = new Audio('correct.mp3');
-let wrongSound = new Audio('wrong.mp3');
+let correctSound = null;
+let wrongSound = null;
+
+// Try to load sound effects
+try {
+    correctSound = new Audio('correct.mp3');
+    wrongSound = new Audio('wrong.mp3');
+} catch (error) {
+    console.log('Sound effects could not be loaded');
+    soundEnabled = false;
+    if (toggleSoundButton) {
+        toggleSoundButton.textContent = '🔇';
+        toggleSoundButton.style.display = 'none';  // Hide the sound toggle button
+    }
+}
 
 // Load best score and history when page loads
 document.addEventListener('DOMContentLoaded', () => {
@@ -245,7 +258,7 @@ answerInput.addEventListener('keypress', (e) => {
             usedMultipliers.add(currentMultiplier);
             updateProgress();
             provideFeedback(true);
-            if (soundEnabled) correctSound.play();
+            if (soundEnabled && correctSound) correctSound.play();
             if (usedMultipliers.size === 12) {
                 endGame();
             } else {
@@ -253,7 +266,7 @@ answerInput.addEventListener('keypress', (e) => {
             }
         } else {
             provideFeedback(false);
-            if (soundEnabled) wrongSound.play();
+            if (soundEnabled && wrongSound) wrongSound.play();
         }
         answerInput.value = '';
     }

@@ -119,6 +119,32 @@ body {
     box-shadow: 0 0 10px var(--border-color);
 }
 
+.input-container {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+.input-container input {
+    flex: 0 1 auto;
+    margin: 0;
+}
+
+.input-container button {
+    flex: 0 1 auto;
+    margin: 0;
+    white-space: nowrap;
+}
+
+button {
+    margin: 0;
+}
+
 .button {
     font-size: 20px;
     padding: 12px 30px;
@@ -191,6 +217,19 @@ body {
     margin: 10px 0;
 }
 
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.row input, .row button {
+    margin: 0;
+}
+
 /* Animation effects */
 @keyframes sparkle {
     0% { transform: scale(0) rotate(0deg); opacity: 0; }
@@ -204,4 +243,14 @@ body {
     background-color: var(--primary-light);
     border-radius: 50%;
     animation: sparkle 1s ease-in-out forwards;
+}
+
+.feedback-emoji {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
