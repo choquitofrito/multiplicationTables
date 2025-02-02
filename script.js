@@ -8,6 +8,10 @@ const tableSelect = document.getElementById('tableNumber');
 const historyList = document.getElementById('historyList');
 const clearHistoryButton = document.getElementById('clearHistory');
 const catDisplay = document.getElementById('catDisplay');
+const progressBar = document.querySelector('.progress-fill');
+const progressText = document.querySelector('.progress-text');
+const feedbackEmoji = document.querySelector('.feedback-emoji');
+const toggleSoundButton = document.getElementById('toggleSound');
 
 let startTime = null;
 let timeElapsed = 0;
@@ -15,6 +19,9 @@ let timerId = null;
 let currentAnswer = null;
 let usedMultipliers = new Set();
 let currentMultiplier = null;
+let soundEnabled = true;
+let correctSound = new Audio('correct.mp3');
+let wrongSound = new Audio('wrong.mp3');
 
 // Load best score and history when page loads
 document.addEventListener('DOMContentLoaded', () => {
@@ -105,7 +112,7 @@ function endGame(wasError = false) {
     
     if (!wasError) {
         const finalTime = timeElapsed;
-        questionDisplay.textContent = `Amazing! You completed the ${tableSelect.value} times table in ${finalTime} seconds! 🎉`;
+        questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
         checkAndSaveBestScore(finalTime);
         saveToHistory(finalTime);
         fetchCatPicture();
@@ -190,33 +197,65 @@ function createSparks(x, y) {
     }
 }
 
+// Update progress
+function updateProgress() {
+    const totalQuestions = 12;
+    const progress = usedMultipliers.size;
+    progressBar.style.width = `${(progress / totalQuestions) * 100}%`;
+    progressText.textContent = `Progress: ${progress}/${totalQuestions}`;
+}
+
+// Provide feedback
+function provideFeedback(isCorrect) {
+    feedbackEmoji.style.opacity = 1;
+    feedbackEmoji.textContent = isCorrect ? '✅' : '❌';
+    feedbackEmoji.classList.toggle('correct-answer', isCorrect);
+    feedbackEmoji.classList.toggle('wrong-answer', !isCorrect);
+    setTimeout(() => {
+        feedbackEmoji.style.opacity = 0;
+    }, 1000);
+}
+
+// Toggle sound
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    toggleSoundButton.textContent = soundEnabled ? '🔊' : '🔇';
+}
+
+toggleSoundButton.addEventListener('click', toggleSound);
+
+// Keyboard shortcuts
+window.addEventListener('keydown', (e) => {
+    if (e.key === ' ') {
+        if (startButton.style.display !== 'none') {
+            startGame();
+        } else {
+            restartButton.click();
+        }
+    } else if (e.key === 'Escape') {
+        restartButton.click();
+    }
+});
+
 // Check answer when Enter is pressed
 answerInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter' && !answerInput.disabled) {
         const userAnswer = parseInt(answerInput.value);
-        
         if (userAnswer === currentAnswer) {
-            // Create sparks around the answer input
-            const rect = answerInput.getBoundingClientRect();
-            const x = rect.left + rect.width / 2;
-            const y = rect.top + rect.height / 2;
-            createSparks(x, y);
-            
-            // Add the current multiplier to used set
             usedMultipliers.add(currentMultiplier);
-            
-            // Clear input and generate new question
-            answerInput.value = '';
-            
-            // If no more questions, end game
-            if (!generateQuestion()) {
+            updateProgress();
+            provideFeedback(true);
+            if (soundEnabled) correctSound.play();
+            if (usedMultipliers.size === 12) {
                 endGame();
+            } else {
+                generateQuestion();
             }
         } else {
-            answerInput.value = '';
-            answerInput.classList.add('shake');
-            setTimeout(() => answerInput.classList.remove('shake'), 500);
+            provideFeedback(false);
+            if (soundEnabled) wrongSound.play();
         }
+        answerInput.value = '';
     }
 });
 

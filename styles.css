@@ -89,8 +89,8 @@ body {
 }
 
 .question {
-    font-size: 32px;
-    margin: 20px 0;
+    font-size: 12px;
+    margin: 8px 0;
     color: var(--text-color);
     text-align: center;
     background-color: var(--primary-lighter);
