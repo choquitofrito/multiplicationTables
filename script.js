@@ -7,7 +7,7 @@ const bestScoreDisplay = document.getElementById('bestScoreDisplay');
 const tableSelect = document.getElementById('tableNumber');
 const historyList = document.getElementById('historyList');
 const clearHistoryButton = document.getElementById('clearHistory');
-const catDisplay = document.getElementById('catDisplay');
+const imgDisplay = document.getElementById('imgDisplay');
 const progressBar = document.querySelector('.progress-fill');
 const progressText = document.querySelector('.progress-text');
 const feedbackEmoji = document.querySelector('.feedback-emoji');
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Fetch a random cat picture
 async function fetchCatPicture() {
     try {
-        catDisplay.innerHTML = '<div class="cat-loading">Loading your celebration cat...</div>';
+        imgDisplay.innerHTML = '<div class="image-loading">Loading your celebration picture...</div>';
         const response = await fetch('https://api.thecatapi.com/v1/images/search');
         // const response = await fetch('https://dog.ceo/api/breeds/image/random');
         const [data] = await response.json();
@@ -53,16 +53,16 @@ async function fetchCatPicture() {
         img.src = data.url;
         img.className = 'cat-image';
         img.alt = 'Celebration cat';
-        catDisplay.innerHTML = '';
-        catDisplay.appendChild(img);
+        imgDisplay.innerHTML = '';
+        imgDisplay.appendChild(img);
     } catch (error) {
-        catDisplay.innerHTML = '<div class="cat-loading">Failed to load cat picture 😿</div>';
+        imgDisplay.innerHTML = '<div class="image-loading">Failed to load cat picture 😿</div>';
     }
 }
 
 // Reset cat display
-function resetCatDisplay() {
-    catDisplay.innerHTML = '<div class="cat-loading">Complete the table to see a cat!</div>';
+function resetimgDisplay() {
+    imgDisplay.innerHTML = '<div class="image-loading">Complete the table to see a picture!</div>';
 }
 
 // Clear history button handler
@@ -113,7 +113,7 @@ function startGame() {
     }, 1000);
 
     generateQuestion();
-    resetCatDisplay();
+    resetimgDisplay();
 }
 
 // End the game
@@ -304,7 +304,7 @@ tableSelect.addEventListener('change', () => {
     currentMultiplier = null;
     questionDisplay.textContent = 'Press Start to begin! 💖';
     timerDisplay.textContent = 'Time: 0s';
-    resetCatDisplay();
+    resetimgDisplay();
 });
 
 // Add restart button handler
