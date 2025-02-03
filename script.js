@@ -63,6 +63,7 @@ async function fetchPicture() {
         }
     }
     else {
+        
         // for the space and nature we'll get a random image from the appropriate folder
         // under themes
         try {
