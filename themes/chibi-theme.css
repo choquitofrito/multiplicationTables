@@ -47,7 +47,7 @@ body {
     margin: 0 auto;
     padding: 20px;
     background-color: var(--background-color);
-    background-image: url('../images/chibi-background.png');
+    background-image: url('../images/chibi-background.avif');
     background-size: contain;
     background-position: center;
     background-attachment: fixed;
@@ -263,14 +263,7 @@ h2::before, h2::after {
     font-weight: 500;
 }
 
-.image-image {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 15px;
-    margin-top: 10px;
-    border: 3px solid #f48fb1;
-}
+
 
 .spark {
     position: absolute;
@@ -646,12 +639,7 @@ button {
 }
 
 
-.image-image {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 15px;
-}
+
 
 .loading-text {
     color: var(--text-color);
@@ -725,15 +713,6 @@ button {
     transition: opacity 0.3s ease;
 }
 
-.celebration {
-    text-align: center;
-    margin: 0;
-    padding: 15px;
-    background-color: var(--primary-lighter);
-    border-radius: var(--container-radius);
-    border: 3px solid var(--border-color);
-    animation: fadeIn 0.5s ease-in-out;
-}
 
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-10px); }

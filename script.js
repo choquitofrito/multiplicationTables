@@ -46,20 +46,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Fetch a random image picture
 async function fetchPicture() {
-    try {
-        imgDisplay.innerHTML = '<div class="image-loading">Loading your celebration picture...</div>';
-        const response = await fetch('https://api.thecatapi.com/v1/images/search');
-        // const response = await fetch('https://dog.ceo/api/breeds/image/random');
-        const [data] = await response.json();
-        const img = document.createElement('img');
-        img.src = data.url;
-        img.className = 'image-image';
-        img.alt = 'Celebration image';
-        imgDisplay.innerHTML = '';
-        imgDisplay.appendChild(img);
-    } catch (error) {
-        imgDisplay.innerHTML = '<div class="image-loading">Failed to load image picture 😿</div>';
+    // for the chibi theme we have to fetch an image from an API
+    if (themeSelector.value === 'chibi') {
+        try {
+            imgDisplay.innerHTML = '<div class="image-loading">Loading your celebration picture...</div>';
+            const response = await fetch('https://api.thecatapi.com/v1/images/search');
+            const [data] = await response.json();
+            const img = document.createElement('img');
+            img.src = data.url;
+            img.className = 'image-image';
+            img.alt = 'Celebration image';
+            imgDisplay.innerHTML = '';
+            imgDisplay.appendChild(img);
+        } catch (error) {
+            imgDisplay.innerHTML = '<div class="image-loading">Failed to load image picture 😿</div>';
+        }
     }
+    else {
+        // for the space and nature we'll get a random image from the appropriate folder
+        // under themes
+        try {
+            imgDisplay.innerHTML = '<div class="image-loading">Loading your celebration picture...</div>';
+
+            const randomNumber = Math.floor (Math.random() * 15) +1;
+            console.log (randomNumber);
+
+            const response = await fetch(`./themes/${themeSelector.value}_images/image_${randomNumber}.jpg`);
+            console.log (`./themes/${themeSelector.value}/image_${randomNumber}.jpg`);
+            const img = document.createElement('img');
+            img.src = response.url;
+            img.className = 'image-image';
+            img.alt = 'Celebration image';
+            imgDisplay.innerHTML = '';
+            imgDisplay.appendChild(img);
+        } catch (error) {
+            imgDisplay.innerHTML = '<div class="image-loading">Failed to load image picture 😿</div>';
+        }
+    }
+
+
 }
 
 // Reset image display
@@ -333,7 +358,15 @@ const themeElements = {
         { emoji: '🌠', alt: 'Galaxy' },
         { emoji: '🌌', alt: 'Stars' },
         { emoji: '🛰️', alt: 'Satellite' }
+    ],
+    nature: [
+        { emoji: '🌲', alt: 'Cute Wolf' },
+        { emoji: '🌳', alt: 'Cute Puss' },
+        { emoji: '🌴', alt: 'Cute Hamster' },
+        { emoji: '🌵', alt: 'Cute Bunny' },
+        { emoji: '🌱', alt: 'Cute Cat' }
     ]
+
 
 };
 
