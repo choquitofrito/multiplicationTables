@@ -1,0 +1,100 @@
+2025-02-03T21:51:46.382215+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=84bd87d0-f2c3-48b7-8aca-f755a5f84184 fwd="193.74.177.18" dyno=web.1 connect=0ms service=2ms status=500 bytes=244 protocol=https
+2025-02-03T21:51:46.509288+00:00 app[web.1]: [2025-02-03 21:51:46 +0000] [9] [ERROR] Error handling request /favicon.ico
+2025-02-03T21:51:46.509289+00:00 app[web.1]: Traceback (most recent call last):
+2025-02-03T21:51:46.509290+00:00 app[web.1]: File "/app/.heroku/python/lib/python3.11/site-packages/gunicorn/workers/sync.py", line 135, in handle
+2025-02-03T21:51:46.509291+00:00 app[web.1]: self.handle_request(listener, req, client, addr)
+2025-02-03T21:51:46.509291+00:00 app[web.1]: File "/app/.heroku/python/lib/python3.11/site-packages/gunicorn/workers/sync.py", line 178, in handle_request
+2025-02-03T21:51:46.509291+00:00 app[web.1]: respiter = self.wsgi(environ, resp.start_response)
+2025-02-03T21:51:46.509291+00:00 app[web.1]: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-02-03T21:51:46.509292+00:00 app[web.1]: File "/app/server.py", line 16, in run
+2025-02-03T21:51:46.509292+00:00 app[web.1]: httpd = server_class(server_address, handler_class)
+2025-02-03T21:51:46.509292+00:00 app[web.1]: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-02-03T21:51:46.509293+00:00 app[web.1]: TypeError: 'dict' object is not callable
+2025-02-03T21:51:46.509461+00:00 app[web.1]: 10.1.43.132 - - [03/Feb/2025:21:51:46 +0000] "GET /favicon.ico HTTP/1.1" 500 0 "-" "-"
+2025-02-03T21:51:46.510285+00:00 heroku[router]: at=info method=GET path="/favicon.ico" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=c71a0d5b-00d8-4b10-ae98-d51c64715357 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=500 bytes=244 protocol=https
+2025-02-03T21:51:52.330584+00:00 app[web.1]: [2025-02-03 21:51:52 +0000] [9] [ERROR] Error handling request /
+2025-02-03T21:51:52.330609+00:00 app[web.1]: Traceback (most recent call last):
+2025-02-03T21:51:52.330610+00:00 app[web.1]: File "/app/.heroku/python/lib/python3.11/site-packages/gunicorn/workers/sync.py", line 135, in handle
+2025-02-03T21:51:52.330611+00:00 app[web.1]: self.handle_request(listener, req, client, addr)
+2025-02-03T21:51:52.330611+00:00 app[web.1]: File "/app/.heroku/python/lib/python3.11/site-packages/gunicorn/workers/sync.py", line 178, in handle_request
+2025-02-03T21:51:52.330611+00:00 app[web.1]: respiter = self.wsgi(environ, resp.start_response)
+2025-02-03T21:51:52.330611+00:00 app[web.1]: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-02-03T21:51:52.330611+00:00 app[web.1]: File "/app/server.py", line 16, in run
+2025-02-03T21:51:52.330612+00:00 app[web.1]: httpd = server_class(server_address, handler_class)
+2025-02-03T21:51:52.330612+00:00 app[web.1]: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-02-03T21:51:52.330612+00:00 app[web.1]: TypeError: 'dict' object is not callable
+2025-02-03T21:51:52.330697+00:00 app[web.1]: 10.1.43.132 - - [03/Feb/2025:21:51:52 +0000] "GET / HTTP/1.1" 500 0 "-" "-"
+2025-02-03T21:51:52.331265+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=d3380332-bce1-4672-a4ba-d2cadbfdbc64 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=500 bytes=244 protocol=https
+2025-02-03T21:55:43.000000+00:00 app[api]: Build started by user zyriab@gmail.com
+2025-02-03T21:55:50.000000+00:00 app[api]: Build failed -- check your build output: https://dashboard.heroku.com/apps/457c4b7c-adf0-4cd6-81ba-5bfd184103cb/activity/builds/162bc70f-aca3-4a2b-870f-8865c99f9a02
+2025-02-03T21:56:46.000000+00:00 app[api]: Build started by user zyriab@gmail.com
+2025-02-03T21:57:01.018183+00:00 app[api]: Deploy 0d8c04ab by user zyriab@gmail.com
+2025-02-03T21:57:01.018183+00:00 app[api]: Release v4 created by user zyriab@gmail.com
+2025-02-03T21:57:01.375536+00:00 heroku[web.1]: State changed from up to down
+2025-02-03T21:57:01.950346+00:00 heroku[web.1]: Stopping all processes with SIGTERM
+2025-02-03T21:57:01.968256+00:00 app[web.1]: [2025-02-03 21:57:01 +0000] [9] [INFO] Worker exiting (pid: 9)
+2025-02-03T21:57:01.968288+00:00 app[web.1]: [2025-02-03 21:57:01 +0000] [10] [INFO] Worker exiting (pid: 10)
+2025-02-03T21:57:01.968550+00:00 app[web.1]: [2025-02-03 21:57:01 +0000] [2] [INFO] Handling signal: term
+2025-02-03T21:57:01.969770+00:00 app[web.1]: [2025-02-03 21:57:01 +0000] [2] [ERROR] Worker (pid:10) was sent SIGTERM!
+2025-02-03T21:57:01.969859+00:00 app[web.1]: [2025-02-03 21:57:01 +0000] [2] [ERROR] Worker (pid:9) was sent SIGTERM!
+2025-02-03T21:57:02.068974+00:00 app[web.1]: [2025-02-03 21:57:02 +0000] [2] [INFO] Shutting down: Master
+2025-02-03T21:57:02.122769+00:00 heroku[web.1]: Process exited with status 0
+2025-02-03T21:57:03.000000+00:00 app[api]: Build succeeded
+2025-02-03T21:57:32.000000+00:00 app[api]: Build started by user zyriab@gmail.com
+2025-02-03T21:57:48.369197+00:00 app[api]: Release v5 created by user zyriab@gmail.com
+2025-02-03T21:57:48.369197+00:00 app[api]: Deploy 161323dd by user zyriab@gmail.com
+2025-02-03T21:57:48.383816+00:00 app[api]: Scaled to web@1:Basic by user zyriab@gmail.com
+2025-02-03T21:57:51.000000+00:00 app[api]: Build succeeded
+2025-02-03T21:57:51.819405+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
+2025-02-03T21:57:52.495081+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
+2025-02-03T21:57:52.597553+00:00 app[web.1]: buildpack=nginx at=nginx-start
+2025-02-03T21:57:52.599346+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
+2025-02-03T21:57:52.600918+00:00 app[web.1]: 2025/02/03 21:57:52 [emerg] 5#0: open() "./logs/nginx/access.log" failed (2: No such file or directory)
+2025-02-03T21:57:52.638302+00:00 heroku[web.1]: Process exited with status 1
+2025-02-03T21:57:52.661801+00:00 heroku[web.1]: State changed from starting to crashed
+2025-02-03T21:57:52.664463+00:00 heroku[web.1]: State changed from crashed to starting
+2025-02-03T21:57:55.783965+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
+2025-02-03T21:57:56.372581+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
+2025-02-03T21:57:56.468432+00:00 app[web.1]: buildpack=nginx at=nginx-start
+2025-02-03T21:57:56.470193+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
+2025-02-03T21:57:56.477109+00:00 app[web.1]: 2025/02/03 21:57:56 [emerg] 5#0: open() "./logs/nginx/access.log" failed (2: No such file or directory)
+2025-02-03T21:57:56.528559+00:00 heroku[web.1]: Process exited with status 1
+2025-02-03T21:57:56.553961+00:00 heroku[web.1]: State changed from starting to crashed
+2025-02-03T21:58:05.896203+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=737afe20-8bf3-49f2-8b3e-3824d802e788 fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T21:58:15.582645+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=e8abf54e-f678-4d31-9a85-ea3fc6a2f95c fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T22:04:52.000000+00:00 app[api]: Build started by user zyriab@gmail.com
+2025-02-03T22:05:07.496199+00:00 app[api]: Release v6 created by user zyriab@gmail.com
+2025-02-03T22:05:07.496199+00:00 app[api]: Deploy 3e97ec82 by user zyriab@gmail.com
+2025-02-03T22:05:08.806456+00:00 heroku[web.1]: State changed from crashed to starting
+2025-02-03T22:05:11.000000+00:00 app[api]: Build succeeded
+2025-02-03T22:05:11.831445+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
+2025-02-03T22:05:12.404164+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
+2025-02-03T22:05:12.494686+00:00 app[web.1]: buildpack=nginx at=nginx-start
+2025-02-03T22:05:12.499181+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
+2025-02-03T22:05:12.500470+00:00 app[web.1]: 2025/02/03 22:05:12 [emerg] 5#0: open() "./logs/error.log" failed (2: No such file or directory)
+2025-02-03T22:05:12.548191+00:00 heroku[web.1]: Process exited with status 1
+2025-02-03T22:05:12.567660+00:00 heroku[web.1]: State changed from starting to crashed
+2025-02-03T22:09:35.623028+00:00 heroku[web.1]: State changed from crashed to starting
+2025-02-03T22:09:38.582831+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
+2025-02-03T22:09:39.000000+00:00 app[api]: Build started by user zyriab@gmail.com
+2025-02-03T22:09:39.105041+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
+2025-02-03T22:09:39.188125+00:00 app[web.1]: buildpack=nginx at=nginx-start
+2025-02-03T22:09:39.189728+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
+2025-02-03T22:09:39.190962+00:00 app[web.1]: 2025/02/03 22:09:39 [emerg] 5#0: open() "./logs/error.log" failed (2: No such file or directory)
+2025-02-03T22:09:39.229049+00:00 heroku[web.1]: Process exited with status 1
+2025-02-03T22:09:39.259848+00:00 heroku[web.1]: State changed from starting to crashed
+2025-02-03T22:09:57.450213+00:00 app[api]: Deploy 69560e26 by user zyriab@gmail.com
+2025-02-03T22:09:57.450213+00:00 app[api]: Release v7 created by user zyriab@gmail.com
+2025-02-03T22:09:58.573246+00:00 heroku[web.1]: State changed from crashed to starting
+2025-02-03T22:10:00.000000+00:00 app[api]: Build succeeded
+2025-02-03T22:10:01.721312+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
+2025-02-03T22:10:02.421274+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
+2025-02-03T22:10:02.516664+00:00 app[web.1]: buildpack=nginx at=nginx-start
+2025-02-03T22:10:02.520160+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
+2025-02-03T22:10:02.520491+00:00 app[web.1]: 2025/02/03 22:10:02 [emerg] 5#0: open() "./logs/error.log" failed (2: No such file or directory)
+2025-02-03T22:10:02.579072+00:00 heroku[web.1]: Process exited with status 1
+2025-02-03T22:10:02.606951+00:00 heroku[web.1]: State changed from starting to crashed
+2025-02-03T22:11:28.270848+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=7b7eafb4-9d12-4860-9345-ba292556cf3e fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T22:11:29.643047+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=f69abba5-b863-439d-8a21-67d83f3b253c fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T22:11:30.186973+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=cf967793-060c-4527-aa5d-014a3d736def fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T22:11:43.698287+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=1417c81f-bc3a-4156-9bea-95ca784d6438 fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
