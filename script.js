@@ -311,6 +311,10 @@ answerInput.addEventListener('keypress', (e) => {
             }
         } else {
             provideFeedback(false);
+            answerInput.classList.add("shake");
+            setTimeout(() => {
+                answerInput.classList.remove("shake");
+            }, 500);
             if (soundEnabled && wrongSound) wrongSound.play();
         }
         answerInput.value = '';
