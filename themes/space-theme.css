@@ -204,7 +204,7 @@ body.space-theme .clear-history:active {
     transform: scale(0.95);
 }
 
-body.space-theme .image-image {
+body.space-theme {
     width: 100%;
     height: 300px;
     object-fit: cover;
