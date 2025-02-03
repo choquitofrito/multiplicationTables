@@ -63,7 +63,7 @@ async function fetchPicture() {
         }
     }
     else {
-        
+
         // for the space and nature we'll get a random image from the appropriate folder
         // under themes
         try {
@@ -330,7 +330,7 @@ tableSelect.addEventListener('change', () => {
     answerInput.value = '';
     usedMultipliers.clear();
     currentMultiplier = null;
-    questionDisplay.textContent = 'Press Start to begin! 💖';
+    questionDisplay.textContent = 'Press Start to begin!';
     timerDisplay.textContent = 'Time: 0s';
     resetImgDisplay();
 });
