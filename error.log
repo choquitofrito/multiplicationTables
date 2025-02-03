@@ -1,93 +1,3 @@
-2025-02-03T21:51:46.382215+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=84bd87d0-f2c3-48b7-8aca-f755a5f84184 fwd="193.74.177.18" dyno=web.1 connect=0ms service=2ms status=500 bytes=244 protocol=https
-2025-02-03T21:51:46.509288+00:00 app[web.1]: [2025-02-03 21:51:46 +0000] [9] [ERROR] Error handling request /favicon.ico
-2025-02-03T21:51:46.509289+00:00 app[web.1]: Traceback (most recent call last):
-2025-02-03T21:51:46.509290+00:00 app[web.1]: File "/app/.heroku/python/lib/python3.11/site-packages/gunicorn/workers/sync.py", line 135, in handle
-2025-02-03T21:51:46.509291+00:00 app[web.1]: self.handle_request(listener, req, client, addr)
-2025-02-03T21:51:46.509291+00:00 app[web.1]: File "/app/.heroku/python/lib/python3.11/site-packages/gunicorn/workers/sync.py", line 178, in handle_request
-2025-02-03T21:51:46.509291+00:00 app[web.1]: respiter = self.wsgi(environ, resp.start_response)
-2025-02-03T21:51:46.509291+00:00 app[web.1]: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-2025-02-03T21:51:46.509292+00:00 app[web.1]: File "/app/server.py", line 16, in run
-2025-02-03T21:51:46.509292+00:00 app[web.1]: httpd = server_class(server_address, handler_class)
-2025-02-03T21:51:46.509292+00:00 app[web.1]: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-2025-02-03T21:51:46.509293+00:00 app[web.1]: TypeError: 'dict' object is not callable
-2025-02-03T21:51:46.509461+00:00 app[web.1]: 10.1.43.132 - - [03/Feb/2025:21:51:46 +0000] "GET /favicon.ico HTTP/1.1" 500 0 "-" "-"
-2025-02-03T21:51:46.510285+00:00 heroku[router]: at=info method=GET path="/favicon.ico" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=c71a0d5b-00d8-4b10-ae98-d51c64715357 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=500 bytes=244 protocol=https
-2025-02-03T21:51:52.330584+00:00 app[web.1]: [2025-02-03 21:51:52 +0000] [9] [ERROR] Error handling request /
-2025-02-03T21:51:52.330609+00:00 app[web.1]: Traceback (most recent call last):
-2025-02-03T21:51:52.330610+00:00 app[web.1]: File "/app/.heroku/python/lib/python3.11/site-packages/gunicorn/workers/sync.py", line 135, in handle
-2025-02-03T21:51:52.330611+00:00 app[web.1]: self.handle_request(listener, req, client, addr)
-2025-02-03T21:51:52.330611+00:00 app[web.1]: File "/app/.heroku/python/lib/python3.11/site-packages/gunicorn/workers/sync.py", line 178, in handle_request
-2025-02-03T21:51:52.330611+00:00 app[web.1]: respiter = self.wsgi(environ, resp.start_response)
-2025-02-03T21:51:52.330611+00:00 app[web.1]: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-2025-02-03T21:51:52.330611+00:00 app[web.1]: File "/app/server.py", line 16, in run
-2025-02-03T21:51:52.330612+00:00 app[web.1]: httpd = server_class(server_address, handler_class)
-2025-02-03T21:51:52.330612+00:00 app[web.1]: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-2025-02-03T21:51:52.330612+00:00 app[web.1]: TypeError: 'dict' object is not callable
-2025-02-03T21:51:52.330697+00:00 app[web.1]: 10.1.43.132 - - [03/Feb/2025:21:51:52 +0000] "GET / HTTP/1.1" 500 0 "-" "-"
-2025-02-03T21:51:52.331265+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=d3380332-bce1-4672-a4ba-d2cadbfdbc64 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=500 bytes=244 protocol=https
-2025-02-03T21:55:43.000000+00:00 app[api]: Build started by user zyriab@gmail.com
-2025-02-03T21:55:50.000000+00:00 app[api]: Build failed -- check your build output: https://dashboard.heroku.com/apps/457c4b7c-adf0-4cd6-81ba-5bfd184103cb/activity/builds/162bc70f-aca3-4a2b-870f-8865c99f9a02
-2025-02-03T21:56:46.000000+00:00 app[api]: Build started by user zyriab@gmail.com
-2025-02-03T21:57:01.018183+00:00 app[api]: Deploy 0d8c04ab by user zyriab@gmail.com
-2025-02-03T21:57:01.018183+00:00 app[api]: Release v4 created by user zyriab@gmail.com
-2025-02-03T21:57:01.375536+00:00 heroku[web.1]: State changed from up to down
-2025-02-03T21:57:01.950346+00:00 heroku[web.1]: Stopping all processes with SIGTERM
-2025-02-03T21:57:01.968256+00:00 app[web.1]: [2025-02-03 21:57:01 +0000] [9] [INFO] Worker exiting (pid: 9)
-2025-02-03T21:57:01.968288+00:00 app[web.1]: [2025-02-03 21:57:01 +0000] [10] [INFO] Worker exiting (pid: 10)
-2025-02-03T21:57:01.968550+00:00 app[web.1]: [2025-02-03 21:57:01 +0000] [2] [INFO] Handling signal: term
-2025-02-03T21:57:01.969770+00:00 app[web.1]: [2025-02-03 21:57:01 +0000] [2] [ERROR] Worker (pid:10) was sent SIGTERM!
-2025-02-03T21:57:01.969859+00:00 app[web.1]: [2025-02-03 21:57:01 +0000] [2] [ERROR] Worker (pid:9) was sent SIGTERM!
-2025-02-03T21:57:02.068974+00:00 app[web.1]: [2025-02-03 21:57:02 +0000] [2] [INFO] Shutting down: Master
-2025-02-03T21:57:02.122769+00:00 heroku[web.1]: Process exited with status 0
-2025-02-03T21:57:03.000000+00:00 app[api]: Build succeeded
-2025-02-03T21:57:32.000000+00:00 app[api]: Build started by user zyriab@gmail.com
-2025-02-03T21:57:48.369197+00:00 app[api]: Release v5 created by user zyriab@gmail.com
-2025-02-03T21:57:48.369197+00:00 app[api]: Deploy 161323dd by user zyriab@gmail.com
-2025-02-03T21:57:48.383816+00:00 app[api]: Scaled to web@1:Basic by user zyriab@gmail.com
-2025-02-03T21:57:51.000000+00:00 app[api]: Build succeeded
-2025-02-03T21:57:51.819405+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
-2025-02-03T21:57:52.495081+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
-2025-02-03T21:57:52.597553+00:00 app[web.1]: buildpack=nginx at=nginx-start
-2025-02-03T21:57:52.599346+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
-2025-02-03T21:57:52.600918+00:00 app[web.1]: 2025/02/03 21:57:52 [emerg] 5#0: open() "./logs/nginx/access.log" failed (2: No such file or directory)
-2025-02-03T21:57:52.638302+00:00 heroku[web.1]: Process exited with status 1
-2025-02-03T21:57:52.661801+00:00 heroku[web.1]: State changed from starting to crashed
-2025-02-03T21:57:52.664463+00:00 heroku[web.1]: State changed from crashed to starting
-2025-02-03T21:57:55.783965+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
-2025-02-03T21:57:56.372581+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
-2025-02-03T21:57:56.468432+00:00 app[web.1]: buildpack=nginx at=nginx-start
-2025-02-03T21:57:56.470193+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
-2025-02-03T21:57:56.477109+00:00 app[web.1]: 2025/02/03 21:57:56 [emerg] 5#0: open() "./logs/nginx/access.log" failed (2: No such file or directory)
-2025-02-03T21:57:56.528559+00:00 heroku[web.1]: Process exited with status 1
-2025-02-03T21:57:56.553961+00:00 heroku[web.1]: State changed from starting to crashed
-2025-02-03T21:58:05.896203+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=737afe20-8bf3-49f2-8b3e-3824d802e788 fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
-2025-02-03T21:58:15.582645+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=e8abf54e-f678-4d31-9a85-ea3fc6a2f95c fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
-2025-02-03T22:04:52.000000+00:00 app[api]: Build started by user zyriab@gmail.com
-2025-02-03T22:05:07.496199+00:00 app[api]: Release v6 created by user zyriab@gmail.com
-2025-02-03T22:05:07.496199+00:00 app[api]: Deploy 3e97ec82 by user zyriab@gmail.com
-2025-02-03T22:05:08.806456+00:00 heroku[web.1]: State changed from crashed to starting
-2025-02-03T22:05:11.000000+00:00 app[api]: Build succeeded
-2025-02-03T22:05:11.831445+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
-2025-02-03T22:05:12.404164+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
-2025-02-03T22:05:12.494686+00:00 app[web.1]: buildpack=nginx at=nginx-start
-2025-02-03T22:05:12.499181+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
-2025-02-03T22:05:12.500470+00:00 app[web.1]: 2025/02/03 22:05:12 [emerg] 5#0: open() "./logs/error.log" failed (2: No such file or directory)
-2025-02-03T22:05:12.548191+00:00 heroku[web.1]: Process exited with status 1
-2025-02-03T22:05:12.567660+00:00 heroku[web.1]: State changed from starting to crashed
-2025-02-03T22:09:35.623028+00:00 heroku[web.1]: State changed from crashed to starting
-2025-02-03T22:09:38.582831+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
-2025-02-03T22:09:39.000000+00:00 app[api]: Build started by user zyriab@gmail.com
-2025-02-03T22:09:39.105041+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
-2025-02-03T22:09:39.188125+00:00 app[web.1]: buildpack=nginx at=nginx-start
-2025-02-03T22:09:39.189728+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
-2025-02-03T22:09:39.190962+00:00 app[web.1]: 2025/02/03 22:09:39 [emerg] 5#0: open() "./logs/error.log" failed (2: No such file or directory)
-2025-02-03T22:09:39.229049+00:00 heroku[web.1]: Process exited with status 1
-2025-02-03T22:09:39.259848+00:00 heroku[web.1]: State changed from starting to crashed
-2025-02-03T22:09:57.450213+00:00 app[api]: Deploy 69560e26 by user zyriab@gmail.com
-2025-02-03T22:09:57.450213+00:00 app[api]: Release v7 created by user zyriab@gmail.com
-2025-02-03T22:09:58.573246+00:00 heroku[web.1]: State changed from crashed to starting
-2025-02-03T22:10:00.000000+00:00 app[api]: Build succeeded
-2025-02-03T22:10:01.721312+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
 2025-02-03T22:10:02.421274+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
 2025-02-03T22:10:02.516664+00:00 app[web.1]: buildpack=nginx at=nginx-start
 2025-02-03T22:10:02.520160+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
@@ -107,31 +17,31 @@
 2025-02-03T22:13:22.250138+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
 2025-02-03T22:13:22.343642+00:00 app[web.1]: buildpack=nginx at=nginx-start
 2025-02-03T22:13:22.800256+00:00 heroku[web.1]: State changed from starting to up
-2025-02-03T22:13:23.544046+00:00 heroku[router]: at=info method=GET path="/styles.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=b4ffd57e-ab74-4fd7-ab0b-f035d1da4a5f fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=200 bytes=1873 protocol=https
 2025-02-03T22:13:23.464003+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=a54ea516-c468-44de-98d7-6b705fdd6950 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=200 bytes=1322 protocol=https
+2025-02-03T22:13:23.544046+00:00 heroku[router]: at=info method=GET path="/styles.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=b4ffd57e-ab74-4fd7-ab0b-f035d1da4a5f fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=200 bytes=1873 protocol=https
 2025-02-03T22:13:23.596290+00:00 heroku[router]: at=info method=GET path="/themes/chibi-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=c0317520-e115-4034-a8b8-163c3c894442 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=3244 protocol=https
 2025-02-03T22:13:23.624305+00:00 heroku[router]: at=info method=GET path="/script.js" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=981ec3ef-53db-4847-ad77-1b09bb16a855 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=4349 protocol=https
 2025-02-03T22:13:23.646553+00:00 heroku[router]: at=info method=GET path="/images/chibi-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=884c4a89-0e70-42dc-8d11-c894638337ce fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=47238 protocol=https
 2025-02-03T22:13:23.663041+00:00 heroku[router]: at=info method=GET path="/themes/space-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=c6f17035-426e-48df-9003-a8307f7e6698 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1960 protocol=https
-2025-02-03T22:13:23.768423+00:00 heroku[router]: at=info method=GET path="/images/space-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=b99cdb03-bc10-4716-af76-0a794d70bf8b fwd="193.74.177.18" dyno=web.1 connect=0ms service=2ms status=200 bytes=734705 protocol=https
 2025-02-03T22:13:23.764730+00:00 heroku[router]: at=info method=GET path="/sounds/correct.mp3" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=aa6f43a1-00ff-4dab-8071-3fcdc40458e4 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=206 bytes=14502 protocol=https
 2025-02-03T22:13:23.765869+00:00 heroku[router]: at=info method=GET path="/sounds/wrong.mp3" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=c5315da6-9701-4734-a6c4-46718a9c6f55 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=206 bytes=65493 protocol=https
+2025-02-03T22:13:23.768423+00:00 heroku[router]: at=info method=GET path="/images/space-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=b99cdb03-bc10-4716-af76-0a794d70bf8b fwd="193.74.177.18" dyno=web.1 connect=0ms service=2ms status=200 bytes=734705 protocol=https
 2025-02-03T22:13:26.701285+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=5dcc01a8-78b7-4313-8728-cbfa9e78a082 fwd="193.74.177.18" dyno=web.1 connect=2ms service=1ms status=200 bytes=1322 protocol=https
 2025-02-03T22:13:26.753154+00:00 heroku[router]: at=info method=GET path="/styles.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=bd00beab-f435-441e-9262-9aed33120ae1 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1873 protocol=https
 2025-02-03T22:13:26.779088+00:00 heroku[router]: at=info method=GET path="/script.js" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=ff05bc81-5807-4464-90bf-46834fa2d781 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=4349 protocol=https
 2025-02-03T22:13:26.829043+00:00 heroku[router]: at=info method=GET path="/themes/chibi-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=110e3b6e-872c-4e34-bd61-c61d3dd2cb43 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=3244 protocol=https
+2025-02-03T22:13:26.866786+00:00 heroku[router]: at=info method=GET path="/images/chibi-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=d206fa64-89e0-4b5d-be21-66950a281413 fwd="193.74.177.18" dyno=web.1 connect=0ms service=2ms status=200 bytes=47238 protocol=https
 2025-02-03T22:13:26.882118+00:00 heroku[router]: at=info method=GET path="/themes/space-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=ef91963b-d0a8-4cca-af7b-c2d58648f955 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1960 protocol=https
 2025-02-03T22:13:26.933629+00:00 heroku[router]: at=info method=GET path="/images/space-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=40bf9b0c-9d0d-4e2f-a379-6955569494b2 fwd="193.74.177.18" dyno=web.1 connect=0ms service=4ms status=200 bytes=734705 protocol=https
-2025-02-03T22:13:26.866786+00:00 heroku[router]: at=info method=GET path="/images/chibi-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=d206fa64-89e0-4b5d-be21-66950a281413 fwd="193.74.177.18" dyno=web.1 connect=0ms service=2ms status=200 bytes=47238 protocol=https
 2025-02-03T22:13:27.048112+00:00 heroku[router]: at=info method=GET path="/favicon.ico" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=870ccdbd-2986-4edf-bd16-d4b2b9b84c66 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=404 bytes=289 protocol=https
 2025-02-03T22:13:28.101130+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=b135048d-a3fe-45e5-af06-f4ba3a640477 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1322 protocol=https
-2025-02-03T22:13:28.223029+00:00 heroku[router]: at=info method=GET path="/themes/chibi-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=5356f055-dbea-4c89-b814-e987a89fecaf fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=3244 protocol=https
-2025-02-03T22:13:28.268069+00:00 heroku[router]: at=info method=GET path="/images/chibi-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=cb6e3af8-edf0-4097-959b-b5f58f9bdc1f fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=47238 protocol=https
 2025-02-03T22:13:28.168606+00:00 heroku[router]: at=info method=GET path="/styles.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=452020a6-a8dd-4c28-b669-852cd17c4155 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1873 protocol=https
+2025-02-03T22:13:28.223029+00:00 heroku[router]: at=info method=GET path="/themes/chibi-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=5356f055-dbea-4c89-b814-e987a89fecaf fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=3244 protocol=https
 2025-02-03T22:13:28.251625+00:00 heroku[router]: at=info method=GET path="/script.js" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=2ccd3513-9eff-4849-b50a-22a42de8ef39 fwd="193.74.177.18" dyno=web.1 connect=1ms service=1ms status=200 bytes=4349 protocol=https
+2025-02-03T22:13:28.268069+00:00 heroku[router]: at=info method=GET path="/images/chibi-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=cb6e3af8-edf0-4097-959b-b5f58f9bdc1f fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=47238 protocol=https
+2025-02-03T22:13:28.304787+00:00 heroku[router]: at=info method=GET path="/themes/space-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=9e18e095-4cd6-4521-891a-b11cb8f9c7f3 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1960 protocol=https
 2025-02-03T22:13:28.354681+00:00 heroku[router]: at=info method=GET path="/images/space-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=f4c52a9b-2718-4d74-aa15-64751201d66c fwd="193.74.177.18" dyno=web.1 connect=0ms service=3ms status=200 bytes=734705 protocol=https
 2025-02-03T22:13:28.449728+00:00 heroku[router]: at=info method=GET path="/favicon.ico" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=3a11216c-3dcc-481f-a179-2b8d72063bed fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=404 bytes=289 protocol=https
-2025-02-03T22:13:28.304787+00:00 heroku[router]: at=info method=GET path="/themes/space-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=9e18e095-4cd6-4521-891a-b11cb8f9c7f3 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1960 protocol=https
 2025-02-03T22:13:34.675548+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=e2ecac84-774d-452e-b7a2-7465bab14b23 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=200 bytes=1322 protocol=https
 2025-02-03T22:13:34.738102+00:00 heroku[router]: at=info method=GET path="/favicon.ico" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=e2e72689-2b1b-48be-9150-2a17b78851f4 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=404 bytes=289 protocol=https
 2025-02-03T22:13:37.565828+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=efc8301a-471b-4312-a11c-a627c431ca56 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1322 protocol=https
@@ -141,12 +51,51 @@
 2025-02-03T22:13:59.242245+00:00 heroku[router]: at=info method=GET path="/themes/nature_images/image_13.jpg" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=5a8bbb33-5bb2-4bd7-bb02-f018d480abb2 fwd="193.74.177.18" dyno=web.1 connect=0ms service=14ms status=200 bytes=5616805 protocol=https
 2025-02-03T22:14:49.048809+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=439b33dc-cc49-4ef3-9388-0e81dca10c05 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=200 bytes=1322 protocol=https
 2025-02-03T22:14:49.113543+00:00 heroku[router]: at=info method=GET path="/styles.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=78b64122-73a7-4b02-b5c5-7f431e0ba451 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1873 protocol=https
-2025-02-03T22:14:49.264594+00:00 heroku[router]: at=info method=GET path="/sounds/correct.mp3" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=e7dfd486-3da5-4892-9dd9-5ebff8104202 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=206 bytes=14502 protocol=https
 2025-02-03T22:14:49.139398+00:00 heroku[router]: at=info method=GET path="/script.js" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=aaa95525-0579-4a75-9dca-add614f5456c fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=4349 protocol=https
+2025-02-03T22:14:49.187596+00:00 heroku[router]: at=info method=GET path="/themes/chibi-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=0547ec3c-318e-46bb-8d9b-9dd78374ede5 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=3244 protocol=https
 2025-02-03T22:14:49.224877+00:00 heroku[router]: at=info method=GET path="/images/chibi-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=809f3ac1-a187-42ec-be11-f522d37280cc fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=47238 protocol=https
+2025-02-03T22:14:49.226266+00:00 heroku[router]: at=info method=GET path="/themes/nature-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=b7a49e58-d44d-4a49-802f-698f89482a3b fwd="193.74.177.18" dyno=web.1 connect=1ms service=0ms status=200 bytes=1382 protocol=https
+2025-02-03T22:14:49.264594+00:00 heroku[router]: at=info method=GET path="/sounds/correct.mp3" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=e7dfd486-3da5-4892-9dd9-5ebff8104202 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=206 bytes=14502 protocol=https
 2025-02-03T22:14:49.266840+00:00 heroku[router]: at=info method=GET path="/sounds/wrong.mp3" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=5e0ed025-f05c-4424-bc42-a85422b09ab3 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=206 bytes=65493 protocol=https
 2025-02-03T22:14:49.291907+00:00 heroku[router]: at=info method=GET path="/images/nature-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=07fd58d4-9163-48e5-82a7-3a630b4fbc96 fwd="193.74.177.18" dyno=web.1 connect=0ms service=2ms status=200 bytes=442050 protocol=https
-2025-02-03T22:14:49.187596+00:00 heroku[router]: at=info method=GET path="/themes/chibi-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=0547ec3c-318e-46bb-8d9b-9dd78374ede5 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=3244 protocol=https
-2025-02-03T22:14:49.226266+00:00 heroku[router]: at=info method=GET path="/themes/nature-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=b7a49e58-d44d-4a49-802f-698f89482a3b fwd="193.74.177.18" dyno=web.1 connect=1ms service=0ms status=200 bytes=1382 protocol=https
 2025-02-03T22:14:49.415546+00:00 heroku[router]: at=info method=GET path="/favicon.ico" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=743e0f96-e856-4253-ae4c-bad788e5cb66 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=404 bytes=289 protocol=https
 2025-02-03T22:14:55.840126+00:00 heroku[router]: at=info method=GET path="/images/space-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=2f48e5af-d912-491c-aef4-94555fc1ae87 fwd="193.74.177.18" dyno=web.1 connect=1ms service=5ms status=200 bytes=734705 protocol=https
+2025-02-03T22:19:20.000000+00:00 app[api]: Build started by user zyriab@gmail.com
+2025-02-03T22:19:28.969411+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=8ee9280f-9726-48cf-8ac8-3823c0b8dd06 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=200 bytes=1322 protocol=https
+2025-02-03T22:19:29.955736+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=68b0ba5e-5899-4058-a3f5-195c2ac35ed3 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1322 protocol=https
+2025-02-03T22:19:30.032069+00:00 heroku[router]: at=info method=GET path="/styles.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=6f7cf045-5888-404d-936b-4fd409e15178 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1873 protocol=https
+2025-02-03T22:19:30.085832+00:00 heroku[router]: at=info method=GET path="/themes/chibi-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=d1497be3-51da-4e82-a82a-71366fb78ec1 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=3244 protocol=https
+2025-02-03T22:19:30.113567+00:00 heroku[router]: at=info method=GET path="/script.js" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=0fbd8689-28f0-431f-8ca7-e4c01c97d34a fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=4349 protocol=https
+2025-02-03T22:19:30.129224+00:00 heroku[router]: at=info method=GET path="/images/chibi-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=90fa2eb8-18c9-478c-a4d6-0852d4ded2b7 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=47238 protocol=https
+2025-02-03T22:19:30.153918+00:00 heroku[router]: at=info method=GET path="/themes/space-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=8ef5de73-bbfe-4088-b8b4-d660ee64dc83 fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=200 bytes=1960 protocol=https
+2025-02-03T22:19:30.199189+00:00 heroku[router]: at=info method=GET path="/images/space-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=9557edb9-0bab-407b-871b-a1643a80386a fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=734705 protocol=https
+2025-02-03T22:19:30.311520+00:00 heroku[router]: at=info method=GET path="/favicon.ico" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=7c73c753-c9d5-497f-b5d4-ecfa5d301b4e fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=404 bytes=289 protocol=https
+2025-02-03T22:19:35.375666+00:00 app[api]: Deploy 947b48cd by user zyriab@gmail.com
+2025-02-03T22:19:35.375666+00:00 app[api]: Release v9 created by user zyriab@gmail.com
+2025-02-03T22:19:35.553802+00:00 heroku[router]: at=info method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=4790413e-03d5-4286-8095-7251930a33f7 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1322 protocol=https
+2025-02-03T22:19:35.627396+00:00 heroku[router]: at=info method=GET path="/styles.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=060d13e3-386d-4751-96ca-f677678981db fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=200 bytes=1873 protocol=https
+2025-02-03T22:19:35.708135+00:00 heroku[router]: at=info method=GET path="/script.js" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=37705fee-4837-472b-863c-792bf8f110f2 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=4349 protocol=https
+2025-02-03T22:19:35.709855+00:00 heroku[router]: at=info method=GET path="/themes/chibi-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=bcae67b6-e4f7-449c-aed3-30d45766335c fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=3244 protocol=https
+2025-02-03T22:19:35.750862+00:00 heroku[router]: at=info method=GET path="/images/chibi-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=943033d5-5bb1-43ce-846f-2d4989ad1ce6 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=47238 protocol=https
+2025-02-03T22:19:35.757308+00:00 heroku[router]: at=info method=GET path="/themes/space-theme.css" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=50486305-7fc5-4809-b4bd-cc509fa4f3e4 fwd="193.74.177.18" dyno=web.1 connect=0ms service=1ms status=200 bytes=1960 protocol=https
+2025-02-03T22:19:35.808359+00:00 heroku[router]: at=info method=GET path="/images/space-background.avif" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=f959caf3-a7fa-476e-9e55-ca011a6c8be6 fwd="193.74.177.18" dyno=web.1 connect=0ms service=9ms status=200 bytes=734705 protocol=https
+2025-02-03T22:19:35.963162+00:00 heroku[router]: at=info method=GET path="/favicon.ico" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=51444067-4fb0-4be9-858b-cd02f717e06b fwd="193.74.177.18" dyno=web.1 connect=0ms service=0ms status=404 bytes=289 protocol=https
+2025-02-03T22:19:36.810685+00:00 heroku[web.1]: Restarting
+2025-02-03T22:19:36.860818+00:00 heroku[web.1]: State changed from up to starting
+2025-02-03T22:19:37.516276+00:00 heroku[web.1]: Stopping all processes with SIGTERM
+2025-02-03T22:19:37.580552+00:00 heroku[web.1]: Process exited with status 143
+2025-02-03T22:19:38.000000+00:00 app[api]: Build succeeded
+2025-02-03T22:19:39.873296+00:00 heroku[web.1]: Starting process with command `bin/start-nginx-static`
+2025-02-03T22:19:40.390470+00:00 app[web.1]: buildpack=nginx at=erb-interpolate-config
+2025-02-03T22:19:40.477109+00:00 app[web.1]: buildpack=nginx at=nginx-start
+2025-02-03T22:19:40.478360+00:00 app[web.1]: nginx: [alert] could not open error log file: open() "./logs/error.log" failed (2: No such file or directory)
+2025-02-03T22:19:40.479637+00:00 app[web.1]: 2025/02/03 22:19:40 [emerg] 5#0: open() "./logs/error.log" failed (2: No such file or directory)
+2025-02-03T22:19:40.515357+00:00 heroku[web.1]: Process exited with status 1
+2025-02-03T22:19:40.537974+00:00 heroku[web.1]: State changed from starting to crashed
+2025-02-03T22:19:41.021813+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=14d3d07e-c2bc-4cbc-b84c-456454c78693 fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T22:19:41.673449+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=51643164-c51d-47e8-8471-148c840dc244 fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T22:19:42.267196+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=65de59c4-1078-4ed6-a379-8833858c739f fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T22:19:42.281078+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=50d072d8-d051-487e-921d-2537af05aa2f fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T22:19:42.523758+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/favicon.ico" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=1bfb0000-dd9a-46a6-9549-e86ad7f3f1b3 fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T22:19:42.643295+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=84305955-1b08-40fa-9e46-db3c7c661579 fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
+2025-02-03T22:20:08.403364+00:00 heroku[router]: at=error code=H10 desc="App crashed" method=GET path="/" host=in-multiplications-dd6e0b791515.herokuapp.com request_id=65033217-cc2b-4d3d-9958-691e34e103b6 fwd="193.74.177.18" dyno= connect= service= status=503 bytes= protocol=https
