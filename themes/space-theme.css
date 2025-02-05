@@ -132,19 +132,19 @@ body.space-theme #answer:focus {
     box-shadow: 0 0 10px rgba(100, 100, 255, 0.5);
 }
 
-body.space-theme .table-select {
+body.space-theme .tableMode-select {
     text-align: center;
     margin: 20px 0;
 }
 
-body.space-theme .table-select label {
+body.space-theme .tableMode-select label {
     display: block;
     margin-bottom: 8px;
     color: var(--text-color);
     font-weight: 700;
 }
 
-body.space-theme .table-select select {
+body.space-theme .tableMode-select select {
     padding: 10px 20px;
     font-size: 16px;
     border: 3px solid var(--border-color);
@@ -155,7 +155,7 @@ body.space-theme .table-select select {
     color: var(--text-color);
 }
 
-body.space-theme .table-select select:focus {
+body.space-theme .tableMode-select select:focus {
     outline: none;
     box-shadow: 0 0 10px rgba(100, 100, 255, 0.5);
 }

@@ -159,19 +159,19 @@ h2::before, h2::after {
     box-shadow: 0 2px 0 var(--danger-dark);
 }
 
-.table-select, .theme-select {
+.tableMode-select, .theme-select {
     text-align: center;
     margin: 20px 0;
 }
 
-.table-select label, .theme-select label {
+.tableMode-select label, .theme-select label {
     display: block;
     margin-bottom: 8px;
     color: var(--text-color);
     font-weight: 700;
 }
 
-.table-select select, .theme-select select {
+.tableMode-select select, .theme-select select {
     padding: 10px 20px;
     font-size: 16px;
     border: 3px solid var(--border-color);
@@ -182,7 +182,7 @@ h2::before, h2::after {
     cursor: pointer;
 }
 
-.table-select select:focus, .theme-select select:focus {
+.tableMode-select select:focus, .theme-select select:focus {
     outline: none;
     box-shadow: 0 0 10px var(--border-color);
 }

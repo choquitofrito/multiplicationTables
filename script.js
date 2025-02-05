@@ -5,6 +5,7 @@ const startButton = document.getElementById('startButton');
 const restartButton = document.getElementById('restartButton');
 const bestScoreDisplay = document.getElementById('bestScoreDisplay');
 const tableSelect = document.getElementById('tableNumber');
+const modeSelect = document.getElementById('modeSelector');
 const historyList = document.getElementById('historyList');
 const clearHistoryButton = document.getElementById('clearHistory');
 const imgDisplay = document.getElementById('imgDisplay');

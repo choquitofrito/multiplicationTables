@@ -202,19 +202,19 @@ h2::before, h2::after {
     box-shadow: 0 2px 0 var(--danger-dark);
 }
 
-.table-select {
+.tableMode-select {
     text-align: center;
     margin: 20px 0;
 }
 
-.table-select label {
+.tableMode-select label {
     display: block;
     margin-bottom: 8px;
     color: #ec407a;
     font-weight: 700;
 }
 
-.table-select select {
+.tableMode-select select {
     padding: 10px 20px;
     font-size: 16px;
     border: 3px solid var(--border-color);
@@ -225,7 +225,7 @@ h2::before, h2::after {
     color: var(--text-color);
 }
 
-.table-select select:focus {
+.tableMode-select select:focus {
     outline: none;
     box-shadow: 0 0 10px var(--border-color);
 }
