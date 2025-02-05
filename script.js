@@ -531,6 +531,7 @@ function showRandomThemedElement() {
 
     // Random position along the footer
     const randomX = Math.random() * (window.innerWidth - 100);
+
     themedElement.style.left = `${randomX}px`;
 
     footer.appendChild(themedElement);
