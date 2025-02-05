@@ -218,12 +218,18 @@ function endGame(wasError = false) {
 
     if (!wasError) {
         const finalTime = timeElapsed;
-        questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
-        checkAndSaveBestScore(finalTime);
-        saveToHistory(finalTime);
-        fetchPicture();
-        createSparks(window.innerWidth / 2, window.innerHeight / 2);
-        showRandomThemedElement();
+        // check if all responses were given
+        if (usedMultipliers.size < 12) {
+            questionDisplay.textContent = `You did not complete the ${tableSelect.value} times table in time! Try again!`;
+        }
+        else {
+            questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
+            checkAndSaveBestScore(finalTime);
+            saveToHistory(finalTime);
+            fetchPicture();
+            createSparks(window.innerWidth / 2, window.innerHeight / 2);
+            showRandomThemedElement();
+        }
     }
 }
 
