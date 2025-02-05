@@ -98,14 +98,14 @@ body.chibi-theme h2 {
     text-shadow: var(--heading-shadow);
 }
 
-body.chibi-theme h1::before,
-body.chibi-theme h1::after {
+body.chibi-theme h1::before
+{
     content: var(--heading-decoration);
     margin: 0 10px;
 }
 
-body.chibi-theme h2::before,
-body.chibi-theme h2::after {
+body.chibi-theme h2::before 
+{
     content: var(--subheading-decoration);
     margin: 0 10px;
 }

@@ -11,18 +11,18 @@
     --border-color: #4a4a8a;
     --danger-color: #ff4444;
     --danger-dark: #cc0000;
-    
+
     /* Typography */
     --main-font: 'Quicksand', sans-serif;
     --heading-shadow: 2px 2px 0 rgba(100, 100, 255, 0.3);
-    
+
     /* Spacing */
     --container-padding: 25px;
     --container-radius: 20px;
 
     /* Background */
     --background-image: url('../images/space-background.avif');
-    
+
     /* Decorative elements */
     --heading-decoration: "🚀";
     --subheading-decoration: "✨";
@@ -53,7 +53,7 @@ body.space-theme .container {
     background-color: var(--container-bg);
     padding: var(--container-padding);
     border-radius: var(--container-radius);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     border: 3px solid var(--border-color);
     max-width: none !important;
     width: auto !important;
@@ -67,7 +67,7 @@ body.space-theme .image-container {
     background-color: var(--container-bg);
     padding: 20px;
     border-radius: var(--container-radius);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     position: sticky;
     top: 20px;
     border: 3px solid var(--border-color);
@@ -85,14 +85,12 @@ body.space-theme h2 {
     text-shadow: var(--heading-shadow);
 }
 
-body.space-theme h1::before,
-body.space-theme h1::after {
+body.space-theme h1::before {
     content: var(--heading-decoration);
     margin: 0 10px;
 }
 
-body.space-theme h2::before,
-body.space-theme h2::after {
+body.space-theme h2::before {
     content: var(--subheading-decoration);
     margin: 0 10px;
 }
@@ -277,5 +275,3 @@ body.space-theme .themed-element {
     user-select: none;
     opacity: 0.7;
 }
- 
-
