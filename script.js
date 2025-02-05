@@ -359,19 +359,26 @@ window.addEventListener('keydown', (e) => {
     }
 });
 
+// Track the previous value of the table select
+let previousTableValue = tableSelect.value;
+
 // Table selection change handler
-tableSelect.addEventListener('change', () => {
-    if (tableSelect.value === 'random') {
+tableSelect.addEventListener('input', () => {
+    const currentValue = tableSelect.value;
+    
+    if (currentValue === 'random' && (previousTableValue !== 'random' || selectedTables.size === 0)) {
         initializeTablesGrid();
         modal.show();
     }
+    
+    previousTableValue = currentValue;
+    
     loadBestScore();
     // End any ongoing game when table changes
     if (timerId) {
         clearInterval(timerId);
         timerId = null;
     }
-
 
     // change restart to start
     restartButton.style.display = 'none';
@@ -388,17 +395,14 @@ tableSelect.addEventListener('change', () => {
     resetImgDisplay();
 });
 
-// Add restart button handler
-restartButton.addEventListener('click', () => {
-    clearInterval(timerId);
-    startGame();
-});
+// Add click listener to show modal when random tables option is clicked
+// tableSelect.addEventListener('click', (e) => {
+//     if (e.target.value === 'random') {
+//         initializeTablesGrid();
+//         modal.show();
+//     }
+// });
 
-// Start button click handler
-startButton.addEventListener('click', () => { 
-    clearInterval(timerId); 
-    startGame();
-});
 
 // Initialize the tables grid in the modal
 function initializeTablesGrid() {
@@ -542,18 +546,41 @@ function resetGame() {
         clearInterval(timerId);
         timerId = null;
     }
+
+    startTime = null;
+    timeElapsed = 0;
+    currentAnswer = null;
+    currentMultiplier = null;
+    correctCount = 0;
+    wrongCount = 0;
+    
+    updateScoreDisplay();
+    usedMultipliers.clear();
+    
+    // Reset UI elements
     startButton.style.display = 'inline-block';
     restartButton.style.display = 'none';
     answerInput.disabled = true;
     answerInput.value = '';
-    questionDisplay.textContent = 'Click Start to begin!';
+    questionDisplay.textContent = 'Press Start to begin!';
     timerDisplay.textContent = 'Time: 0s';
-    correctCount = 0;
-    wrongCount = 0;
-    updateScoreDisplay();
-    usedMultipliers.clear();
+    
+    resetImgDisplay();
+    loadBestScore();
 }
 
 // Add event listeners for selects
 tableSelect.addEventListener('input', resetGame);
 modeSelector.addEventListener('input', resetGame);
+
+// Add restart button handler
+restartButton.addEventListener('click', () => {
+    clearInterval(timerId);
+    startGame();
+});
+
+// Start button click handler
+startButton.addEventListener('click', () => { 
+    clearInterval(timerId); 
+    startGame();
+});
