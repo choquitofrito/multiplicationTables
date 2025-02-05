@@ -216,20 +216,18 @@ function endGame(wasError = false) {
     startButton.style.display = 'inline-block';
     restartButton.style.display = 'none';
 
+    if (usedMultipliers.size < 12) {
+        questionDisplay.textContent = `You did not complete the ${tableSelect.value} times table in time! Try again!`;
+        return;
+    }
     if (!wasError) {
         const finalTime = timeElapsed;
-        // check if all responses were given
-        if (usedMultipliers.size < 12) {
-            questionDisplay.textContent = `You did not complete the ${tableSelect.value} times table in time! Try again!`;
-        }
-        else {
-            questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
-            checkAndSaveBestScore(finalTime);
-            saveToHistory(finalTime);
-            fetchPicture();
-            createSparks(window.innerWidth / 2, window.innerHeight / 2);
-            showRandomThemedElement();
-        }
+        questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
+        checkAndSaveBestScore(finalTime);
+        saveToHistory(finalTime);
+        fetchPicture();
+        createSparks(window.innerWidth / 2, window.innerHeight / 2);
+        showRandomThemedElement();
     }
 }
 
@@ -249,7 +247,7 @@ function saveToHistory(finalTime) {
     const result = {
         date: new Date().toISOString(),
         table: textTableSelect,
-        time: finalTime ,
+        time: finalTime,
         perfect: true
     };
 
