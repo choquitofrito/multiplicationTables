@@ -23,26 +23,9 @@
     --heading-decoration: "✨";
     --subheading-decoration: "🌸";
 }
-/* 
-body {
-    font-family: 'Quicksand', sans-serif;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #fce4ec;
-    background-image: 
-        radial-gradient(#f8bbd0 20%, transparent 20%),
-        radial-gradient(#f8bbd0 20%, transparent 20%);
-    background-size: 30px 30px;
-    background-position: 0 0, 15px 15px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    align-items: start;
-} */
 
 body {
-    font-family: 'Quicksand', sans-serif;
+    font-family: var(--main-font);
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
@@ -52,31 +35,31 @@ body {
     background-position: center;
     background-attachment: fixed;
     background-repeat: no-repeat;
-
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
-    align-items: start;
 }
 
-
+/* Override Bootstrap container class */
 .container {
-    margin-top:5px;
-    background-color: rgba(255, 255, 255, 0.95);
-    padding: 25px;
-    border-radius: 20px;
+    margin-top: 5px;
+    background-color: var(--container-bg);
+    padding: var(--container-padding);
+    border-radius: var(--container-radius);
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    border: 3px solid #f48fb1;
+    border: 3px solid var(--border-color);
+    max-width: none !important;
+    width: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
 }
 
 .history-container, .image-container {
     margin-top: 5px;
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: var(--container-bg);
     padding: 20px;
-    border-radius: 20px;
+    border-radius: var(--container-radius);
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     position: sticky;
-    border: 3px solid #f48fb1;
+    top: 20px;
+    border: 3px solid var(--border-color);
     text-align: center;
 }
 
@@ -151,28 +134,28 @@ h2::before, h2::after {
 #startButton {
     font-size: 20px;
     padding: 12px 30px;
-    background-color: #f48fb1;
+    background-color: var(--primary-light);
     color: white;
     border: none;
     border-radius: 25px;
     cursor: pointer;
     margin: 20px auto;
     display: block;
-    font-family: 'Quicksand', sans-serif;
-    font-weight: 700;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 0 #ec407a;
+    font-family: var(--main-font);
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 #startButton:hover {
-    background-color: #f06292;
     transform: translateY(-2px);
-    box-shadow: 0 6px 0 #ec407a;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
-#startButton:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #ec407a;
+#startButton:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
 #restartButton {
@@ -186,20 +169,20 @@ h2::before, h2::after {
     margin: 20px auto;
     display: block;
     font-family: var(--main-font);
-    font-weight: 700;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 0 var(--danger-dark);
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 #restartButton:hover {
-    background-color: var(--primary-color);
     transform: translateY(-2px);
-    box-shadow: 0 6px 0 var(--danger-dark);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
-#restartButton:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 var(--danger-dark);
+#restartButton:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
 .tableMode-select {
@@ -259,11 +242,9 @@ h2::before, h2::after {
     cursor: pointer;
     margin: 10px auto;
     display: block;
-    font-family: 'Quicksand', sans-serif;
+    font-family: var(--main-font);
     font-weight: 500;
 }
-
-
 
 .spark {
     position: absolute;
@@ -638,9 +619,6 @@ button {
     color: var(--text-color);
 }
 
-
-
-
 .loading-text {
     color: var(--text-color);
     font-size: 16px;
@@ -712,7 +690,6 @@ button {
     opacity: 0;
     transition: opacity 0.3s ease;
 }
-
 
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-10px); }
