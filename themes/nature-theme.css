@@ -27,7 +27,7 @@
     --background-image: url('../images/nature-background.avif');
 }
 
-body {
+body.nature-theme {
     font-family: var(--main-font);
     max-width: 1200px;
     margin: 0 auto;
@@ -40,17 +40,7 @@ body {
     background-repeat: no-repeat;
 }
 
-body.nature-theme {
-    background-color: var(--background-color);
-    background-image: var(--background-image);
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-}
-
-/* Override Bootstrap container class */
-.container {
+body.nature-theme .container {
     margin-top: 5px;
     background-color: var(--container-bg);
     padding: var(--container-padding);
@@ -63,7 +53,8 @@ body.nature-theme {
     margin-right: 0 !important;
 }
 
-.history-container, .image-container {
+body.nature-theme .history-container,
+body.nature-theme .image-container {
     margin-top: 5px;
     background-color: var(--container-bg);
     padding: 20px;
@@ -73,17 +64,39 @@ body.nature-theme {
     top: 20px;
     border: 3px solid var(--border-color);
     text-align: center;
-    width: 100%;
+    max-width: none !important;
+    width: auto !important;
 }
 
-.sound-control {
+body.nature-theme h1,
+body.nature-theme h2 {
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: var(--heading-shadow);
+}
+
+body.nature-theme h1::before,
+body.nature-theme h1::after {
+    content: var(--heading-decoration);
+    margin: 0 10px;
+}
+
+body.nature-theme h2::before,
+body.nature-theme h2::after {
+    content: var(--subheading-decoration);
+    margin: 0 10px;
+}
+
+body.nature-theme .sound-control {
     position: fixed;
     top: 20px;
     right: 20px;
     z-index: 1000;
 }
 
-.icon-button {
+body.nature-theme .icon-button {
     font-size: 24px;
     padding: 10px 20px;
     background-color: var(--container-bg);
@@ -94,14 +107,10 @@ body.nature-theme {
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-.icon-button:hover {
+body.nature-theme .icon-button:hover {
     transform: scale(1.1);
     box-shadow: 0 6px 12px rgba(0,0,0,0.15);
     background-color: var(--primary-lighter);
-}
-
-.icon-button:active {
-    transform: scale(0.95);
 }
 
 body.nature-theme .clear-history {
@@ -111,11 +120,8 @@ body.nature-theme .clear-history {
     border: 2px solid var(--primary-light);
     border-radius: 15px;
     cursor: pointer;
-    margin: 10px auto;
-    display: block;
-    font-family: var(--main-font);
-    font-weight: 500;
     transition: all 0.3s ease;
+    margin-top: 15px;
 }
 
 body.nature-theme .clear-history:hover {
@@ -126,6 +132,55 @@ body.nature-theme .clear-history:hover {
 
 body.nature-theme .clear-history:active {
     transform: scale(0.95);
+}
+
+body.nature-theme #timer {
+    font-size: 24px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 1px 1px 0 var(--primary-lighter);
+}
+
+body.nature-theme #bestScoreDisplay {
+    font-size: 20px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 1px 1px 0 var(--primary-lighter);
+}
+
+body.nature-theme #question {
+    font-size: 32px;
+    margin: 20px 0;
+    color: var(--text-color);
+    text-align: center;
+    background-color: var(--primary-lighter);
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px dashed var(--border-color);
+}
+
+body.nature-theme #answer {
+    font-size: 24px;
+    padding: 10px;
+    width: 120px;
+    text-align: center;
+    margin: 10px auto;
+    display: block;
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    background-color: var(--primary-lighter);
+    color: var(--text-color);
+    font-family: var(--main-font);
+    font-weight: 500;
+}
+
+body.nature-theme #answer:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(139, 195, 74, 0.5);
 }
 
 .themed-element {
@@ -155,5 +210,3 @@ body.nature-theme .clear-history:active {
     90% { transform: translateY(-100px) scale(1) rotate(-10deg); opacity: 0.5; }
     100% { transform: translateY(0) scale(0.5) rotate(10deg); opacity: 0; }
 }
-
-/* The rest of the styles will be inherited from the main styles.css */

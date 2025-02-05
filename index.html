@@ -37,12 +37,12 @@
                 <option value="10">10 Times Table</option>
                 <option value="11">11 Times Table</option>
                 <option value="12">12 Times Table</option>
-                <option value="random">Random Tables</option>
+                <option value="random" title="Click to choose your own tables!">Random Tables</option>
             </select>
             <button id="chooseTables" class="btn btn-link" style="display: none;">Choose Tables</button>
             <select id="modeSelector">
-                <option value="normal">normal</option>
-                <option value="countdown">1 min.countdown!</option>
+                <option value="normal" title="Time passes normally">Normal</option>
+                <option value="countdown" title="You have 1 minute to answer 12 questions!">1 min.countdown!</option>
             </select>
         </div>
         <div id="scoreTracking">
@@ -56,7 +56,7 @@
                 <div class="progressFill"></div>
             </div>
         </div>
-        <!-- <div id="question">Press Start to begin!</div> -->
+        <div id="question">Press Start to begin!</div>
         <div class="row">
             <input type="number" id="answer" placeholder="?" disabled>
             <button id="startButton">Start ✨</button>
@@ -110,7 +110,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary" id="saveTableSelection">Save Selection</button>
+                    <button type="button" class="btn btn-info" id="saveTableSelection">Save and Start!</button>
                 </div>
             </div>
         </div>

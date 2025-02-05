@@ -230,10 +230,20 @@ function endGame(wasError = false) {
 // Save game result to history
 function saveToHistory(finalTime) {
     const history = JSON.parse(localStorage.getItem('multiplicationHistory') || '[]');
+    // if tableSelect is random, check for null in tableSelect
+    let textTableSelect;
+    if (tableSelect.value === 'random' || tableSelect.value === null) {
+        textTableSelect = 'random';
+    }
+    else {
+        textTableSelect = parseInt(tableSelect.value);
+    }
+
+
     const result = {
         date: new Date().toISOString(),
-        table: parseInt(tableSelect.value),
-        time: finalTime,
+        table: textTableSelect,
+        time: finalTime ,
         perfect: true
     };
 

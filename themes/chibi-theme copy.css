@@ -1,0 +1,702 @@
+/* Chibi Theme */
+:root {
+    /* Color variables */
+    --primary-color: #FF69B4;
+    --primary-light: #FFB6C1;
+    --primary-lighter: rgba(255, 105, 180, 0.1);
+    --background-color: #FFF0F5;
+    --pattern-color: rgba(255, 182, 193, 0.2);
+    --text-color: #DB7093;
+    --container-bg: rgba(255, 255, 255, 0.95);
+    --border-color: #FFB6C1;
+    --danger-color: #FF4444;
+    --danger-dark: #CC0000;
+    
+    /* Typography */
+    --main-font: 'Quicksand', sans-serif;
+    --heading-shadow: 2px 2px 0 rgba(255, 105, 180, 0.3);
+    
+    /* Spacing */
+    --container-padding: 25px;
+    --container-radius: 20px;
+    
+    /* Decorative elements */
+    --heading-decoration: "✨";
+    --subheading-decoration: "🌸";
+    
+    /* Background */
+    --background-image: url('../images/chibi-background.avif');
+}
+
+body.chibi-theme {
+    font-family: var(--main-font);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--background-color);
+    background-image: var(--background-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+body.chibi-theme .container {
+    margin-top: 5px;
+    background-color: var(--container-bg);
+    padding: var(--container-padding);
+    border-radius: var(--container-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 3px solid var(--border-color);
+    max-width: none !important;
+    width: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+body.chibi-theme .history-container,
+body.chibi-theme .image-container {
+    margin-top: 5px;
+    background-color: var(--container-bg);
+    padding: 20px;
+    border-radius: var(--container-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 20px;
+    border: 3px solid var(--border-color);
+    text-align: center;
+    max-width: none !important;
+    width: auto !important;
+}
+
+body.chibi-theme h1,
+body.chibi-theme h2 {
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: var(--heading-shadow);
+}
+
+body.chibi-theme h1::before,
+body.chibi-theme h1::after {
+    content: var(--heading-decoration);
+    margin: 0 10px;
+}
+
+body.chibi-theme h2::before,
+body.chibi-theme h2::after {
+    content: var(--subheading-decoration);
+    margin: 0 10px;
+}
+
+body.chibi-theme #timer {
+    font-size: 24px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 1px 1px 0 var(--primary-lighter);
+}
+
+body.chibi-theme #bestScoreDisplay {
+    font-size: 20px;
+    color: #ec407a;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 1px 1px 0 #fce4ec;
+}
+
+body.chibi-theme #question {
+    font-size: 32px;
+    color: var(--text-color);
+    text-align: center;
+    margin: 30px 0;
+    font-weight: 700;
+    background-color: var(--primary-lighter);
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px dashed var(--border-color);
+}
+
+body.chibi-theme #answer {
+    font-size: 24px;
+    padding: 10px;
+    width: 120px;
+    text-align: center;
+    margin: 10px auto;
+    display: block;
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    background-color: white;
+    color: var(--text-color);
+    font-family: var(--main-font);
+    font-weight: 500;
+}
+
+body.chibi-theme #answer:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--border-color);
+}
+
+body.chibi-theme #startButton,
+body.chibi-theme #restartButton {
+    font-size: 20px;
+    padding: 12px 30px;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: var(--main-font);
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body.chibi-theme #startButton {
+    background-color: var(--primary-light);
+}
+
+body.chibi-theme #restartButton {
+    background-color: var(--danger-color);
+}
+
+body.chibi-theme #startButton:hover,
+body.chibi-theme #restartButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+body.chibi-theme #startButton:disabled,
+body.chibi-theme #restartButton:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+body.chibi-theme .row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+body.chibi-theme .row input,
+body.chibi-theme .row button {
+    margin: 0;
+}
+
+body.chibi-theme #progressBar {
+    margin: 20px 0;
+}
+
+body.chibi-theme .progressText {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+body.chibi-theme .progressContainer {
+    width: 100%;
+    height: 20px;
+    background-color: var(--primary-lighter);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body.chibi-theme .progressFill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+body.chibi-theme .feedbackEmoji {
+    font-size: 40px;
+    text-align: center;
+    min-height: 50px;
+    animation: bounce 0.5s ease;
+}
+
+body.chibi-theme .tableMode-select {
+    text-align: center;
+    margin: 20px 0;
+}
+
+body.chibi-theme .tableMode-select label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ec407a;
+    font-weight: 700;
+}
+
+body.chibi-theme .tableMode-select select {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    background-color: white;
+    cursor: pointer;
+    font-family: var(--main-font);
+    color: var(--text-color);
+}
+
+body.chibi-theme .tableMode-select select:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--border-color);
+}
+
+body.chibi-theme #historyList {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+body.chibi-theme #historyList li {
+    padding: 10px;
+    margin: 5px 0;
+    background-color: var(--primary-lighter);
+    border-radius: 10px;
+    color: var(--text-color);
+}
+
+body.chibi-theme #historyList li:hover {
+    background-color: #f8bbd0;
+}
+
+body.chibi-theme .clear-history {
+    padding: 10px 20px;
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    margin: 10px auto;
+    display: block;
+    font-family: var(--main-font);
+    font-weight: 500;
+}
+
+body.chibi-theme .spark {
+    position: absolute;
+    background: linear-gradient(45deg, #ffeb3b, #ff9800);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkAnimation 0.5s ease-out forwards;
+}
+
+body.chibi-theme .image-loading {
+    text-align: center;
+    padding: 20px;
+    color: #ec407a;
+    font-weight: 500;
+    background-color: #fce4ec;
+    border-radius: 15px;
+    border: 2px dashed #f48fb1;
+}
+
+body.chibi-theme .image-loading::before {
+    content: "🐱";
+    margin-right: 5px;
+}
+
+body.chibi-theme .image-loading::after {
+    content: "🎀";
+    margin-left: 5px;
+}
+
+body.chibi-theme .blink-time {
+    animation: blink 1s ease-in-out infinite;
+    font-weight: bold;
+    color: #f06292;
+}
+
+body.chibi-theme .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+body.chibi-theme .themed-element {
+    position: absolute;
+    bottom: -100px;
+    font-size: 112px;
+    animation: popUp 3s ease-in-out;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 10px rgba(255,192,203,0.5));
+    user-select: none;
+    opacity: 0.7;
+}
+
+body.chibi-theme .chibi-element {
+    filter: drop-shadow(0 0 10px rgba(255,192,203,0.5));
+}
+
+body.chibi-theme .soccer-element {
+    filter: drop-shadow(0 0 10px rgba(46,125,50,0.5));
+}
+
+body.chibi-theme .space-element {
+    filter: drop-shadow(0 0 10px rgba(63,81,181,0.5));
+}
+
+body.chibi-theme .progress-container {
+    width: 100%;
+    height: 20px;
+    background-color: var(--primary-lighter);
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+body.chibi-theme .progress-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+body.chibi-theme .progress-text {
+    text-align: center;
+    color: var(--text-color);
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+body.chibi-theme .input-container {
+    position: relative;
+    display: inline-block;
+}
+
+body.chibi-theme .feedback-emoji {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+body.chibi-theme .sound-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+body.chibi-theme .icon-button {
+    font-size: 24px;
+    padding: 10px 20px;
+    background-color: var(--container-bg);
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+body.chibi-theme .icon-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    background-color: var(--primary-lighter);
+}
+
+body.chibi-theme .icon-button:active {
+    transform: scale(0.95);
+}
+
+body.chibi-theme .keyboard-shortcuts {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #ec407a;
+}
+
+body.chibi-theme .correct-answer {
+    animation: correctPulse 0.5s ease;
+}
+
+body.chibi-theme .wrong-answer {
+    animation: wrongShake 0.5s ease;
+}
+
+body.chibi-theme .main-container {
+    background-color: var(--container-bg);
+    padding: var(--container-padding);
+    border-radius: var(--container-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex: 2;
+    border: 3px solid var(--border-color);
+}
+
+body.chibi-theme .side-container {
+    background-color: var(--container-bg);
+    padding: 20px;
+    border-radius: var(--container-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex: 1;
+    min-width: 300px;
+    align-self: flex-start;
+    position: sticky;
+    top: 20px;
+    border: 3px solid var(--border-color);
+    text-align: center;
+}
+
+body.chibi-theme .main-title, body.chibi-theme .section-title {
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: var(--heading-shadow);
+}
+
+body.chibi-theme .main-title::before, body.chibi-theme .main-title::after {
+    content: var(--heading-decoration);
+    margin: 0 10px;
+}
+
+body.chibi-theme .section-title::before, body.chibi-theme .section-title::after {
+    content: var(--subheading-decoration);
+    margin: 0 10px;
+}
+
+body.chibi-theme .timer {
+    font-size: 24px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 1px 1px 0 var(--primary-lighter);
+}
+
+body.chibi-theme .question {
+    font-size: 12px;
+    margin: 8px 0;
+    color: var(--text-color);
+    text-align: center;
+    background-color: var(--primary-lighter);
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px dashed var(--border-color);
+}
+
+body.chibi-theme .answer-input {
+    font-size: 24px;
+    padding: 10px;
+    width: 120px;
+    text-align: center;
+    margin: 10px auto;
+    display: block;
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    background-color: white;
+    color: var(--text-color);
+    font-family: var(--main-font);
+    font-weight: 500;
+}
+
+body.chibi-theme .answer-input:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--border-color);
+}
+
+body.chibi-theme .input-container {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+body.chibi-theme .input-container input {
+    flex: 0 1 auto;
+    margin: 0;
+}
+
+body.chibi-theme .input-container button {
+    flex: 0 1 auto;
+    margin: 0;
+    white-space: nowrap;
+}
+
+body.chibi-theme button {
+    margin: 0;
+}
+
+body.chibi-theme .button {
+    font-size: 20px;
+    padding: 12px 30px;
+    background-color: var(--primary-light);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto;
+    font-family: var(--main-font);
+    font-weight: 500;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body.chibi-theme .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+body.chibi-theme .button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+body.chibi-theme .select-input {
+    font-size: 18px;
+    padding: 8px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background-color: white;
+    color: var(--text-color);
+    font-family: var(--main-font);
+    margin: 10px auto;
+    display: block;
+}
+
+body.chibi-theme .history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+body.chibi-theme .history-item {
+    padding: 10px;
+    margin: 5px 0;
+    background-color: var(--primary-lighter);
+    border-radius: 10px;
+    color: var(--text-color);
+}
+
+body.chibi-theme .loading-text {
+    color: var(--text-color);
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+body.chibi-theme .row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+body.chibi-theme .row input, body.chibi-theme .row button {
+    margin: 0;
+}
+
+body.chibi-theme .sound-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+body.chibi-theme .icon-button {
+    font-size: 24px;
+    padding: 10px 20px;
+    background-color: var(--container-bg);
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+body.chibi-theme .icon-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    background-color: var(--primary-lighter);
+}
+
+body.chibi-theme .icon-button:active {
+    transform: scale(0.95);
+}
+
+body.chibi-theme .keyboard-shortcuts {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #ec407a;
+}
+
+/* Animations */
+@keyframes sparkAnimation {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1) rotate(180deg); opacity: 1; }
+    100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+@keyframes correctPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    body.chibi-theme {
+        padding: 10px;
+    }
+    
+    body.chibi-theme #answer {
+        font-size: 24px;
+        padding: 15px;
+    }
+    
+    body.chibi-theme #startButton,
+    body.chibi-theme #restartButton {
+        padding: 15px 30px;
+        font-size: 20px;
+    }
+    
+    body.chibi-theme .sound-control {
+        top: 10px;
+        right: 10px;
+    }
+    
+    body.chibi-theme .keyboard-shortcuts {
+        display: none;
+    }
+}

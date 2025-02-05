@@ -84,7 +84,7 @@ h2::before, h2::after {
 #timer {
     font-size: 24px;
     color: var(--text-color);
-    margin-bottom: 20px;
+    margin-bottom: 5px;
     text-align: center;
     font-weight: 700;
     text-shadow: 1px 1px 0 var(--primary-lighter);
@@ -282,7 +282,7 @@ h2::before, h2::after {
     background-color: var(--primary-lighter);
     border-radius: 10px;
     overflow: hidden;
-    margin: 10px 0;
+    margin: 5px 0;
 }
 
 .progressFill {
