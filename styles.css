@@ -5,7 +5,7 @@ body {
     margin: 0 auto;
     padding: 20px;
     background-color: var(--background-color);
-    background-image: 
+    background-image:
         radial-gradient(var(--pattern-color) 20%, transparent 20%),
         radial-gradient(var(--pattern-color) 20%, transparent 20%);
     background-size: 30px 30px;
@@ -35,7 +35,7 @@ body {
     background-color: var(--container-bg);
     padding: var(--container-padding);
     border-radius: var(--container-radius);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     border: 3px solid var(--border-color);
     max-width: none !important;
     width: auto !important;
@@ -43,12 +43,13 @@ body {
     margin-right: 0 !important;
 }
 
-.history-container, .image-container {
+.history-container,
+.image-container {
     margin-top: 5px;
     background-color: var(--container-bg);
     padding: 20px;
     border-radius: var(--container-radius);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     position: sticky;
     top: 20px;
     border: 3px solid var(--border-color);
@@ -57,13 +58,16 @@ body {
 }
 
 @media (min-width: 992px) {
-    .history-container, .image-container {
+
+    .history-container,
+    .image-container {
         width: 300px;
     }
 }
 
 /* Typography */
-h1, h2 {
+h1,
+h2 {
     color: var(--text-color);
     text-align: center;
     margin-bottom: 20px;
@@ -71,12 +75,14 @@ h1, h2 {
     text-shadow: var(--heading-shadow);
 }
 
-h1::before, h1::after {
+h1::before,
+h1::after {
     content: var(--heading-decoration);
     margin: 0 10px;
 }
 
-h2::before, h2::after {
+h2::before,
+h2::after {
     content: var(--subheading-decoration);
     margin: 0 10px;
 }
@@ -193,7 +199,8 @@ h2::before, h2::after {
     margin: 10px 0;
 }
 
-.tableMode-select, .theme-select {
+.tableMode-select,
+.theme-select {
     text-align: center;
     margin: 20px 0;
     display: flex;
@@ -202,14 +209,16 @@ h2::before, h2::after {
     gap: 12px;
 }
 
-.tableMode-select label, .theme-select label {
+.tableMode-select label,
+.theme-select label {
     display: block;
     margin-bottom: 0;
     color: var(--text-color);
     font-weight: 700;
 }
 
-.tableMode-select select, .theme-select select {
+.tableMode-select select,
+.theme-select select {
     width: 200px;
     padding: 8px 16px;
     font-size: 16px;
@@ -222,7 +231,8 @@ h2::before, h2::after {
     transition: all 0.2s ease;
 }
 
-.tableMode-select select:focus, .theme-select select:focus {
+.tableMode-select select:focus,
+.theme-select select:focus {
     outline: none;
     border-color: var(--accent-color, #4CAF50);
     box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
@@ -301,9 +311,19 @@ h2::before, h2::after {
 
 /* Animations */
 @keyframes wrongShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-10px); }
-    75% { transform: translateX(10px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
 }
 
 .wrong {
@@ -311,9 +331,17 @@ h2::before, h2::after {
 }
 
 @keyframes correctPop {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.2); }
-    100% { transform: scale(1); }
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
 .correct {
@@ -321,9 +349,26 @@ h2::before, h2::after {
 }
 
 @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-    20%, 40%, 60%, 80% { transform: translateX(5px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-5px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(5px);
+    }
 }
 
 .shake {
@@ -331,24 +376,34 @@ h2::before, h2::after {
 }
 
 @keyframes gameStart {
-    0% { 
+    0% {
         background-color: var(--primary-color);
         opacity: 0.3;
     }
-    50% { 
+
+    50% {
         background-color: var(--primary-lighter);
         opacity: 0.6;
     }
-    100% { 
+
+    100% {
         background-color: transparent;
         opacity: 1;
     }
 }
 
 @keyframes timerPulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
 .game-started {
@@ -456,4 +511,64 @@ h2::before, h2::after {
 .modal .btn-primary:hover {
     background-color: var(--primary-color-dark);
     border-color: var(--primary-color-dark);
+}
+
+@keyframes popUp {
+    0% { transform: translateY(0) scale(0.5) rotate(-10deg); opacity: 0; }
+    15% { transform: translateY(-100px) scale(1) rotate(10deg); opacity: 1; }
+    30% { transform: translateY(-100px) scale(1) rotate(-10deg); opacity: 1; }
+    45% { transform: translateY(-100px) scale(1) rotate(10deg); opacity: 1; }
+    60% { transform: translateY(-100px) scale(1) rotate(-10deg); opacity: 1; }
+    75% { transform: translateY(-100px) scale(1) rotate(10deg); opacity: 1; }
+    90% { transform: translateY(-100px) scale(1) rotate(-10deg); opacity: 0.5; }
+    100% { transform: translateY(0) scale(0.5) rotate(10deg); opacity: 0; }
+}
+
+
+
+@media (max-width: 815px) {
+    body {
+        padding: 10px;
+    }
+
+    body #answer {
+        font-size: 24px;
+        padding: 15px;
+    }
+
+    body #startButton,
+    body #restartButton {
+        padding: 15px 30px;
+        font-size: 20px;
+    }
+
+    body .sound-control {
+        position: fixed;
+        top: 210px;
+        right: 15px !important;
+
+        z-index: 9999;
+        margin-right: 20px;
+    }
+
+
+    .icon-button {
+        font-size: 17px !important;
+        padding: 2px 4px !important;
+        background-color: var(--container-bg);
+        border: 2px solid var(--border-color);
+        border-radius: 2px !important;
+        box-shadow: 0 1px 2px rgb(211, 187, 209) !important;
+    }
+
+    /* body .themed-element {
+        font-size: 84px !important;
+    } */
+
+
+    body .themed-element {
+        font-size: 50px !important;
+    }
+    
+
 }

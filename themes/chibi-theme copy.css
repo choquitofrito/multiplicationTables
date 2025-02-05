@@ -328,7 +328,7 @@ body.chibi-theme .footer {
 body.chibi-theme .themed-element {
     position: absolute;
     bottom: -100px;
-    font-size: 112px;
+    font-size: 100px;
     animation: popUp 3s ease-in-out;
     transform-origin: bottom center;
     filter: drop-shadow(0 0 10px rgba(255,192,203,0.5));
@@ -609,12 +609,14 @@ body.chibi-theme .row input, body.chibi-theme .row button {
     margin: 0;
 }
 
+
+/* 
 body.chibi-theme .sound-control {
     position: fixed;
     top: 20px;
     right: 20px;
     z-index: 1000;
-}
+} */
 
 body.chibi-theme .icon-button {
     font-size: 24px;
@@ -691,11 +693,11 @@ body.chibi-theme .keyboard-shortcuts {
         font-size: 20px;
     }
     
-    body.chibi-theme .sound-control {
+    /* body.chibi-theme .sound-control {
         top: 10px;
         right: 10px;
     }
-    
+     */
     body.chibi-theme .keyboard-shortcuts {
         display: none;
     }

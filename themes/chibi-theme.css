@@ -76,6 +76,19 @@ body.chibi-theme .image-container {
     width: auto !important;
 }
 
+
+body.chibi-theme .icon-button {
+    font-size: 24px;
+    padding: 10px 20px;
+    background-color: var(--container-bg);
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgb(211, 187, 209);
+    color: var(--text-color);
+}
+
 body.chibi-theme h1,
 body.chibi-theme h2 {
     color: var(--text-color);
@@ -204,6 +217,19 @@ body.chibi-theme .tableMode-select select {
     color: var(--text-color);
 }
 
+
+body.chibi-theme .themed-element {
+    position: absolute;
+    bottom: -100px;
+    font-size: 100px;
+    animation: popUp 3s ease-in-out;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 10px rgba(100, 100, 255, 0.5));
+    user-select: none;
+    opacity: 0.7;
+}
+
+
 body.chibi-theme .tableMode-select select:focus {
     outline: none;
     box-shadow: 0 0 10px var(--border-color);
@@ -247,9 +273,14 @@ body.chibi-theme .clear-history:hover {
     transform: translateY(-2px);
 }
 
-body.chibi-theme .themed-element {
-    filter: drop-shadow(0 0 10px rgba(255,192,203,0.5));
-}
+
+ 
+body.chibi-theme .sound-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+} 
 
 /* Animations */
 @keyframes sparkAnimation {
@@ -281,20 +312,3 @@ body.chibi-theme .themed-element {
     50% { transform: translateY(-10px); }
 }
 
-/* Media Queries */
-@media (max-width: 768px) {
-    body.chibi-theme {
-        padding: 10px;
-    }
-    
-    body.chibi-theme #answer {
-        font-size: 24px;
-        padding: 15px;
-    }
-    
-    body.chibi-theme #startButton,
-    body.chibi-theme #restartButton {
-        padding: 15px 30px;
-        font-size: 20px;
-    }
-}

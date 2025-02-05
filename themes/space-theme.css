@@ -7,7 +7,7 @@
     --background-color: #0a0a2a;
     --pattern-color: rgba(100, 100, 255, 0.2);
     --text-color: #7f7fff;
-    --container-bg: rgba(13, 13, 50, 0.95);
+    --container-bg: rgba(13, 13, 50, 0.8);
     --border-color: #4a4a8a;
     --danger-color: #ff4444;
     --danger-dark: #cc0000;
@@ -270,27 +270,12 @@ body.space-theme .icon-button:active {
 body.space-theme .themed-element {
     position: absolute;
     bottom: -100px;
-    font-size: 112px;
+    font-size: 100px;
     animation: popUp 3s ease-in-out;
     transform-origin: bottom center;
     filter: drop-shadow(0 0 10px rgba(100, 100, 255, 0.5));
     user-select: none;
     opacity: 0.7;
 }
+ 
 
-@media (max-width: 768px) {
-    body.space-theme .themed-element {
-        font-size: 84px;
-    }
-}
-
-@keyframes popUp {
-    0% { transform: translateY(0) scale(0.5) rotate(-10deg); opacity: 0; }
-    15% { transform: translateY(-100px) scale(1) rotate(10deg); opacity: 1; }
-    30% { transform: translateY(-100px) scale(1) rotate(-10deg); opacity: 1; }
-    45% { transform: translateY(-100px) scale(1) rotate(10deg); opacity: 1; }
-    60% { transform: translateY(-100px) scale(1) rotate(-10deg); opacity: 1; }
-    75% { transform: translateY(-100px) scale(1) rotate(10deg); opacity: 1; }
-    90% { transform: translateY(-100px) scale(1) rotate(-10deg); opacity: 0.5; }
-    100% { transform: translateY(0) scale(0.5) rotate(10deg); opacity: 0; }
-}
