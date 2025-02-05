@@ -5,7 +5,7 @@ const startButton = document.getElementById('startButton');
 const restartButton = document.getElementById('restartButton');
 const bestScoreDisplay = document.getElementById('bestScoreDisplay');
 const tableSelect = document.getElementById('tableNumber');
-const modeSelect = document.getElementById('modeSelector');
+const modeSelector = document.getElementById('modeSelector');
 const historyList = document.getElementById('historyList');
 const clearHistoryButton = document.getElementById('clearHistory');
 const imgDisplay = document.getElementById('imgDisplay');
@@ -77,11 +77,11 @@ async function fetchPicture() {
         try {
             imgDisplay.innerHTML = '<div class="image-loading">Loading your celebration picture...</div>';
 
-            const randomNumber = Math.floor (Math.random() * 15) +1;
-            console.log (randomNumber);
+            const randomNumber = Math.floor(Math.random() * 15) + 1;
+            console.log(randomNumber);
 
             const response = await fetch(`./themes/${themeSelector.value}_images/image_${randomNumber}.jpg`);
-            console.log (`./themes/${themeSelector.value}/image_${randomNumber}.jpg`);
+            console.log(`./themes/${themeSelector.value}/image_${randomNumber}.jpg`);
             const img = document.createElement('img');
             img.src = response.url;
             img.className = 'image-image';
@@ -123,11 +123,11 @@ function generateQuestion() {
     } else {
         selectedTable = parseInt(tableSelect.value);
     }
-    
+
     do {
         currentMultiplier = Math.floor(Math.random() * 12) + 1;
     } while (usedMultipliers.has(currentMultiplier));
-    
+
     currentAnswer = selectedTable * currentMultiplier;
     questionDisplay.textContent = `${selectedTable} × ${currentMultiplier} = ?`;
     updateProgress();
@@ -138,16 +138,16 @@ function startGame() {
     if (timerId) {
         clearInterval(timerId);
     }
-    
+
     startTime = new Date();
     timeElapsed = 0;
     usedMultipliers.clear();
     correctCount = 0;
     wrongCount = 0;
     updateScoreDisplay();
-    
+
     const mode = modeSelector.value;
-    
+
     if (mode === 'countdown') {
         timeElapsed = countdownTime;
         timerId = setInterval(() => {
@@ -158,6 +158,7 @@ function startGame() {
             }
         }, 1000);
     } else {
+
         timerId = setInterval(() => {
             timeElapsed = Math.floor((new Date() - startTime) / 1000);
             timerDisplay.textContent = `Time: ${timeElapsed}s`;
@@ -187,7 +188,7 @@ answerInput.addEventListener('keypress', (e) => {
             correctCount++;
             provideFeedback(true);
             if (soundEnabled && correctSound) correctSound.play();
-            
+
             if (usedMultipliers.size === 12) {
                 endGame();
             } else {
@@ -202,7 +203,7 @@ answerInput.addEventListener('keypress', (e) => {
             }, 500);
             if (soundEnabled && wrongSound) wrongSound.play();
         }
-        
+
         updateScoreDisplay();
         answerInput.value = '';
     }
@@ -214,7 +215,7 @@ function endGame(wasError = false) {
     answerInput.disabled = true;
     startButton.style.display = 'inline-block';
     restartButton.style.display = 'none';
-    
+
     if (!wasError) {
         const finalTime = timeElapsed;
         questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
@@ -235,7 +236,7 @@ function saveToHistory(finalTime) {
         time: finalTime,
         perfect: true
     };
-    
+
     history.unshift(result);
     if (history.length > 10) history.pop();
     localStorage.setItem('multiplicationHistory', JSON.stringify(history));
@@ -246,7 +247,7 @@ function saveToHistory(finalTime) {
 function loadHistory() {
     const history = JSON.parse(localStorage.getItem('multiplicationHistory') || '[]');
     historyList.innerHTML = '';
-    
+
     history.forEach(result => {
         const li = document.createElement('li');
         li.textContent = `Table ${result.table}: ${result.time}s - ${new Date(result.date).toLocaleDateString()}`;
@@ -268,7 +269,7 @@ function checkAndSaveBestScore(time) {
     } catch (error) {
         console.log('Error loading best score:', error);
     }
-    
+
     if (time < currentBest) {
         const newBest = { time: time };
         localStorage.setItem(key, JSON.stringify(newBest));
@@ -300,20 +301,20 @@ function createSparks(x, y) {
     for (let i = 0; i < numSparks; i++) {
         const spark = document.createElement('div');
         spark.className = 'spark';
-        
+
         // Random size between 5 and 15 pixels
         const size = Math.random() * 10 + 5;
         spark.style.width = `${size}px`;
         spark.style.height = `${size}px`;
-        
+
         // Position around the center point
         const angle = (i / numSparks) * 360;
         const distance = Math.random() * 30 + 20;
         spark.style.left = `${x + Math.cos(angle * Math.PI / 180) * distance}px`;
         spark.style.top = `${y + Math.sin(angle * Math.PI / 180) * distance}px`;
-        
+
         document.body.appendChild(spark);
-        
+
         // Remove the spark element after animation completes
         spark.addEventListener('animationend', () => spark.remove());
     }
@@ -362,17 +363,34 @@ window.addEventListener('keydown', (e) => {
 // Track the previous value of the table select
 let previousTableValue = tableSelect.value;
 
+const chooseTablesButton = document.getElementById('chooseTables');
+
+// Show/hide modify tables button based on current selection
+function updateChooseTablesButton() {
+    chooseTablesButton.style.display = tableSelect.value === 'random' ? 'inline-block' : 'none';
+}
+
+// Initialize button visibility
+updateChooseTablesButton();
+
+// Modify tables button handler
+chooseTablesButton.addEventListener('click', () => {
+    initializeTablesGrid();
+    modal.show();
+});
+
 // Table selection change handler
 tableSelect.addEventListener('input', () => {
     const currentValue = tableSelect.value;
-    
+
     if (currentValue === 'random' && (previousTableValue !== 'random' || selectedTables.size === 0)) {
+        selectedTables.clear();
         initializeTablesGrid();
         modal.show();
     }
-    
+
     previousTableValue = currentValue;
-    
+
     loadBestScore();
     // End any ongoing game when table changes
     if (timerId) {
@@ -393,6 +411,7 @@ tableSelect.addEventListener('input', () => {
     timerDisplay.textContent = 'Time: 0s';
 
     resetImgDisplay();
+    updateChooseTablesButton();
 });
 
 // Add click listener to show modal when random tables option is clicked
@@ -408,7 +427,7 @@ tableSelect.addEventListener('input', () => {
 function initializeTablesGrid() {
     const tablesGrid = document.querySelector('.tables-grid');
     tablesGrid.innerHTML = '';
-    
+
     for (let i = 1; i <= 12; i++) {
         const div = document.createElement('div');
         div.className = 'form-check';
@@ -432,12 +451,12 @@ document.getElementById('selectAll').addEventListener('change', (e) => {
 document.getElementById('saveTableSelection').addEventListener('click', () => {
     const checkboxes = document.querySelectorAll('.table-checkbox:checked');
     selectedTables = new Set([...checkboxes].map(cb => parseInt(cb.value)));
-    
+
     if (selectedTables.size === 0) {
         alert('Please select at least one table!');
         return;
     }
-    
+
     modal.hide();
     startButton.style.display = 'none';
     restartButton.style.display = 'inline-block';
@@ -490,18 +509,18 @@ function showRandomThemedElement() {
     const footer = document.querySelector('.footer');
     const elements = themeElements[currentTheme];
     const element = elements[Math.floor(Math.random() * elements.length)];
-    
+
     const themedElement = document.createElement('div');
     themedElement.textContent = element.emoji;
     themedElement.className = `themed-element ${currentTheme}-element`;
     themedElement.setAttribute('aria-label', element.alt);
-    
+
     // Random position along the footer
     const randomX = Math.random() * (window.innerWidth - 100);
     themedElement.style.left = `${randomX}px`;
-    
+
     footer.appendChild(themedElement);
-    
+
     // Remove the element after animation ends
     themedElement.addEventListener('animationend', () => {
         themedElement.remove();
@@ -512,7 +531,7 @@ function showRandomThemedElement() {
 function startThemeAnimations() {
     // Show first element immediately
     showRandomThemedElement();
-    
+
     // Show random elements periodically
     setInterval(() => {
         showRandomThemedElement();
@@ -553,10 +572,10 @@ function resetGame() {
     currentMultiplier = null;
     correctCount = 0;
     wrongCount = 0;
-    
+
     updateScoreDisplay();
     usedMultipliers.clear();
-    
+
     // Reset UI elements
     startButton.style.display = 'inline-block';
     restartButton.style.display = 'none';
@@ -564,14 +583,30 @@ function resetGame() {
     answerInput.value = '';
     questionDisplay.textContent = 'Press Start to begin!';
     timerDisplay.textContent = 'Time: 0s';
-    
+
     resetImgDisplay();
     loadBestScore();
 }
 
 // Add event listeners for selects
-tableSelect.addEventListener('input', resetGame);
-modeSelector.addEventListener('input', resetGame);
+tableSelect.addEventListener('input', () => {
+    // if random mode, hide the progress bar. Otherwise, show it.
+    if (tableSelect.value === 'random') {
+        console.log("random");
+        progressBar.style.display = 'none';
+        progressText.style.display = 'none';
+    } else {
+        progressBar.style.display = 'block';
+        progressText.style.display = 'block';
+    }
+
+});
+
+modeSelector.addEventListener('input', () => {
+    console.log("change mode selector");
+    resetGame();
+
+});
 
 // Add restart button handler
 restartButton.addEventListener('click', () => {
@@ -580,7 +615,7 @@ restartButton.addEventListener('click', () => {
 });
 
 // Start button click handler
-startButton.addEventListener('click', () => { 
-    clearInterval(timerId); 
+startButton.addEventListener('click', () => {
+    clearInterval(timerId);
     startGame();
 });
