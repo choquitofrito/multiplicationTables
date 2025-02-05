@@ -42,7 +42,6 @@
                 <option value="countdown">1 min.countdown!</option>
             </select>
         </div>
-        <div id="bestScoreDisplay">No best score yet</div>
         <div id="scoreTracking">
             <span id="correctAnswers">Correct: 0</span>
             <span id="wrongAnswers">Wrong: 0</span>
@@ -56,10 +55,11 @@
         </div>
         <div id="question">Press Start to begin!</div>
         <div class="row">
+            <input type="number" id="answer" placeholder="?" disabled>
             <button id="startButton">Start ✨</button>
             <button id="restartButton" style="display: none;">Restart </button>
-            <input type="number" id="answer" placeholder="?" disabled>
         </div>
+        <div id="bestScoreDisplay">No best score yet</div>
         <div class="feedbackEmoji"></div>
         <div class="sound-control">
             <button id="toggleSound" class="icon-button">🔊</button>
@@ -75,13 +75,12 @@
             <div class="image-loading">Complete the table to see a picture!</div>
         </div>
     </div>
-    
+
     <div class="history-container">
         <h2>Game History</h2>
         <div id="historyList"></div>
         <button id="clearHistory" class="clear-history">Clear History 🗑️</button>
     </div>
-    
 
     <div class="footer"></div>
 

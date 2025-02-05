@@ -17,6 +17,12 @@ body {
     color: var(--text-color);
 }
 
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
 @media (min-width: 992px) {
     body {
         grid-template-columns: 1fr 300px 300px;

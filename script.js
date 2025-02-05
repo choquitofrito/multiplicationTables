@@ -435,6 +435,13 @@ document.getElementById('saveTableSelection').addEventListener('click', () => {
     }
     
     modal.hide();
+    startButton.style.display = 'none';
+    restartButton.style.display = 'inline-block';
+    answerInput.disabled = false;
+    answerInput.value = '';
+    answerInput.focus();
+    generateQuestion();
+    startGame();
 });
 
 // Theme data
@@ -528,3 +535,25 @@ themeSelector.addEventListener('change', (e) => {
 
 // Start the animations when the page loads
 window.addEventListener('load', startThemeAnimations);
+
+// Function to reset game state
+function resetGame() {
+    if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+    }
+    startButton.style.display = 'inline-block';
+    restartButton.style.display = 'none';
+    answerInput.disabled = true;
+    answerInput.value = '';
+    questionDisplay.textContent = 'Click Start to begin!';
+    timerDisplay.textContent = 'Time: 0s';
+    correctCount = 0;
+    wrongCount = 0;
+    updateScoreDisplay();
+    usedMultipliers.clear();
+}
+
+// Add event listeners for selects
+tableSelect.addEventListener('input', resetGame);
+modeSelector.addEventListener('input', resetGame);

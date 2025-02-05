@@ -1,19 +1,20 @@
+/* Chibi Theme */
 :root {
     /* Color variables */
-    --primary-color: #ec407a;
-    --primary-light: #f48fb1;
-    --primary-lighter: #fce4ec;
-    --background-color: #fce4ec;
-    --pattern-color: #f8bbd0;
-    --text-color: #ec407a;
+    --primary-color: #FF69B4;
+    --primary-light: #FFB6C1;
+    --primary-lighter: rgba(255, 105, 180, 0.1);
+    --background-color: #FFF0F5;
+    --pattern-color: rgba(255, 182, 193, 0.2);
+    --text-color: #DB7093;
     --container-bg: rgba(255, 255, 255, 0.95);
-    --border-color: #f48fb1;
-    --danger-color: #f44336;
-    --danger-dark: #b71c1c;
+    --border-color: #FFB6C1;
+    --danger-color: #FF4444;
+    --danger-dark: #CC0000;
     
     /* Typography */
     --main-font: 'Quicksand', sans-serif;
-    --heading-shadow: 2px 2px 0 var(--primary-lighter);
+    --heading-shadow: 2px 2px 0 rgba(255, 105, 180, 0.3);
     
     /* Spacing */
     --container-padding: 25px;
@@ -22,6 +23,9 @@
     /* Decorative elements */
     --heading-decoration: "✨";
     --subheading-decoration: "🌸";
+    
+    /* Background */
+    --background-image: url('../images/chibi-background.avif');
 }
 
 body {
@@ -30,8 +34,8 @@ body {
     margin: 0 auto;
     padding: 20px;
     background-color: var(--background-color);
-    background-image: url('../images/chibi-background.avif');
-    background-size: contain;
+    background-image: var(--background-image);
+    background-size: cover;
     background-position: center;
     background-attachment: fixed;
     background-repeat: no-repeat;
@@ -251,7 +255,7 @@ h2::before, h2::after {
     background: linear-gradient(45deg, #ffeb3b, #ff9800);
     border-radius: 50%;
     pointer-events: none;
-    animation: sparkAnimation 0.8s ease-out forwards;
+    animation: sparkAnimation 0.5s ease-out forwards;
 }
 
 @keyframes sparkAnimation {
@@ -310,11 +314,18 @@ h2::before, h2::after {
 .themed-element {
     position: absolute;
     bottom: -100px;
-    font-size: 150px;
-    animation: popUp 6s ease-in-out;
+    font-size: 112px;
+    animation: popUp 3s ease-in-out;
     transform-origin: bottom center;
     filter: drop-shadow(0 0 10px rgba(255,192,203,0.5));
     user-select: none;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .themed-element {
+        font-size: 84px;
+    }
 }
 
 @keyframes popUp {
