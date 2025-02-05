@@ -30,6 +30,8 @@ let wrongSound = null;
 let correctCount = 0;
 let wrongCount = 0;
 let countdownTime = 60; // 1 minute in seconds
+let selectedTables = new Set();
+const modal = new bootstrap.Modal(document.getElementById('randomTablesModal'));
 
 // Try to load sound effects
 try {
@@ -109,11 +111,22 @@ clearHistoryButton.addEventListener('click', () => {
 
 // Generate a random multiplication question
 function generateQuestion() {
-    const selectedTable = parseInt(tableSelect.value);
+    let selectedTable;
+    if (tableSelect.value === 'random') {
+        if (selectedTables.size === 0) {
+            initializeTablesGrid();
+            modal.show();
+            return;
+        }
+        const tablesArray = Array.from(selectedTables);
+        selectedTable = tablesArray[Math.floor(Math.random() * tablesArray.length)];
+    } else {
+        selectedTable = parseInt(tableSelect.value);
+    }
+    
     do {
         currentMultiplier = Math.floor(Math.random() * 12) + 1;
     } while (usedMultipliers.has(currentMultiplier));
-    
     
     currentAnswer = selectedTable * currentMultiplier;
     questionDisplay.textContent = `${selectedTable} × ${currentMultiplier} = ?`;
@@ -348,6 +361,10 @@ window.addEventListener('keydown', (e) => {
 
 // Table selection change handler
 tableSelect.addEventListener('change', () => {
+    if (tableSelect.value === 'random') {
+        initializeTablesGrid();
+        modal.show();
+    }
     loadBestScore();
     // End any ongoing game when table changes
     if (timerId) {
@@ -381,6 +398,43 @@ restartButton.addEventListener('click', () => {
 startButton.addEventListener('click', () => { 
     clearInterval(timerId); 
     startGame();
+});
+
+// Initialize the tables grid in the modal
+function initializeTablesGrid() {
+    const tablesGrid = document.querySelector('.tables-grid');
+    tablesGrid.innerHTML = '';
+    
+    for (let i = 1; i <= 12; i++) {
+        const div = document.createElement('div');
+        div.className = 'form-check';
+        div.innerHTML = `
+            <input class="form-check-input table-checkbox" type="checkbox" value="${i}" id="table${i}">
+            <label class="form-check-label" for="table${i}">
+                ${i} Times Table
+            </label>
+        `;
+        tablesGrid.appendChild(div);
+    }
+}
+
+// Handle select all checkbox
+document.getElementById('selectAll').addEventListener('change', (e) => {
+    const checkboxes = document.querySelectorAll('.table-checkbox');
+    checkboxes.forEach(checkbox => checkbox.checked = e.target.checked);
+});
+
+// Save table selection
+document.getElementById('saveTableSelection').addEventListener('click', () => {
+    const checkboxes = document.querySelectorAll('.table-checkbox:checked');
+    selectedTables = new Set([...checkboxes].map(cb => parseInt(cb.value)));
+    
+    if (selectedTables.size === 0) {
+        alert('Please select at least one table!');
+        return;
+    }
+    
+    modal.hide();
 });
 
 // Theme data
