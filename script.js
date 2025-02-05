@@ -15,6 +15,8 @@ const feedbackEmoji = document.querySelector('.feedbackEmoji');
 const toggleSoundButton = document.getElementById('toggleSound');
 const themeSelector = document.getElementById('themeSelector');
 const themeStylesheet = document.getElementById('theme-stylesheet');
+const correctAnswersDisplay = document.getElementById('correctAnswers');
+const wrongAnswersDisplay = document.getElementById('wrongAnswers');
 
 let startTime = null;
 let timeElapsed = 0;
@@ -25,6 +27,9 @@ let currentMultiplier = null;
 let soundEnabled = true;
 let correctSound = null;
 let wrongSound = null;
+let correctCount = 0;
+let wrongCount = 0;
+let countdownTime = 60; // 1 minute in seconds
 
 // Try to load sound effects
 try {
@@ -105,51 +110,96 @@ clearHistoryButton.addEventListener('click', () => {
 // Generate a random multiplication question
 function generateQuestion() {
     const selectedTable = parseInt(tableSelect.value);
+    do {
+        currentMultiplier = Math.floor(Math.random() * 12) + 1;
+    } while (usedMultipliers.has(currentMultiplier));
     
-    // If we've used all multipliers and all answers were correct, end the game
-    if (usedMultipliers.size >= 12) {
-        return false;
-    }
-    
-    // If we have a current multiplier (wrong answer), use it again
-    // Otherwise, generate a new one
-    if (!currentMultiplier || usedMultipliers.has(currentMultiplier)) {
-        do {
-            currentMultiplier = Math.floor(Math.random() * 12) + 1;
-        } while (usedMultipliers.has(currentMultiplier));
-    }
     
     currentAnswer = selectedTable * currentMultiplier;
     questionDisplay.textContent = `${selectedTable} × ${currentMultiplier} = ?`;
-    return true;
+    updateProgress();
 }
 
 // Start the game
 function startGame() {
+    if (timerId) {
+        clearInterval(timerId);
+    }
+    
     startTime = new Date();
     timeElapsed = 0;
     usedMultipliers.clear();
+    correctCount = 0;
+    wrongCount = 0;
+    updateScoreDisplay();
+    
+    const mode = modeSelector.value;
+    
+    if (mode === 'countdown') {
+        timeElapsed = countdownTime;
+        timerId = setInterval(() => {
+            timeElapsed--;
+            timerDisplay.textContent = `Time left: ${timeElapsed}s`;
+            if (timeElapsed <= 0) {
+                endGame();
+            }
+        }, 1000);
+    } else {
+        timerId = setInterval(() => {
+            timeElapsed = Math.floor((new Date() - startTime) / 1000);
+            timerDisplay.textContent = `Time: ${timeElapsed}s`;
+        }, 1000);
+    }
+
+    startButton.style.display = 'none';
+    restartButton.style.display = 'inline-block';
     answerInput.disabled = false;
     answerInput.value = '';
     answerInput.focus();
-    startButton.style.display = 'none';
-    restartButton.style.display = 'block';
-    
-    // Start timer
-    timerId = setInterval(() => {
-        timeElapsed = Math.floor((new Date() - startTime) / 1000);
-        timerDisplay.textContent = `Time: ${timeElapsed}s`;
-    }, 1000);
-
     generateQuestion();
-    resetImgDisplay();
 }
+
+function updateScoreDisplay() {
+    correctAnswersDisplay.textContent = `Correct: ${correctCount}`;
+    wrongAnswersDisplay.textContent = `Wrong: ${wrongCount}`;
+}
+
+// Check answer when Enter is pressed
+answerInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && !answerInput.disabled) {
+        const userAnswer = parseInt(answerInput.value);
+        if (userAnswer === currentAnswer) {
+            usedMultipliers.add(currentMultiplier);
+            updateProgress();
+            correctCount++;
+            provideFeedback(true);
+            if (soundEnabled && correctSound) correctSound.play();
+            
+            if (usedMultipliers.size === 12) {
+                endGame();
+            } else {
+                generateQuestion();
+            }
+        } else {
+            wrongCount++;
+            provideFeedback(false);
+            answerInput.classList.add("shake");
+            setTimeout(() => {
+                answerInput.classList.remove("shake");
+            }, 500);
+            if (soundEnabled && wrongSound) wrongSound.play();
+        }
+        
+        updateScoreDisplay();
+        answerInput.value = '';
+    }
+});
 
 // End the game
 function endGame(wasError = false) {
     clearInterval(timerId);
     answerInput.disabled = true;
-    startButton.style.display = 'block';
+    startButton.style.display = 'inline-block';
     restartButton.style.display = 'none';
     
     if (!wasError) {
@@ -296,32 +346,6 @@ window.addEventListener('keydown', (e) => {
     }
 });
 
-// Check answer when Enter is pressed
-answerInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' && !answerInput.disabled) {
-        const userAnswer = parseInt(answerInput.value);
-        if (userAnswer === currentAnswer) {
-            usedMultipliers.add(currentMultiplier);
-            updateProgress();
-            provideFeedback(true);
-            if (soundEnabled && correctSound) correctSound.play();
-            if (usedMultipliers.size === 12) {
-                endGame();
-            } else {
-                generateQuestion();
-            }
-        } else {
-            provideFeedback(false);
-            answerInput.classList.add("shake");
-            setTimeout(() => {
-                answerInput.classList.remove("shake");
-            }, 500);
-            if (soundEnabled && wrongSound) wrongSound.play();
-        }
-        answerInput.value = '';
-    }
-});
-
 // Table selection change handler
 tableSelect.addEventListener('change', () => {
     loadBestScore();
@@ -330,6 +354,12 @@ tableSelect.addEventListener('change', () => {
         clearInterval(timerId);
         timerId = null;
     }
+
+
+    // change restart to start
+    restartButton.style.display = 'none';
+    startButton.style.display = 'inline-block';
+
     startButton.disabled = false;
     answerInput.disabled = true;
     answerInput.value = '';
@@ -337,6 +367,7 @@ tableSelect.addEventListener('change', () => {
     currentMultiplier = null;
     questionDisplay.textContent = 'Press Start to begin!';
     timerDisplay.textContent = 'Time: 0s';
+
     resetImgDisplay();
 });
 
@@ -347,7 +378,10 @@ restartButton.addEventListener('click', () => {
 });
 
 // Start button click handler
-startButton.addEventListener('click', startGame);
+startButton.addEventListener('click', () => { 
+    clearInterval(timerId); 
+    startGame();
+});
 
 // Theme data
 const themeElements = {

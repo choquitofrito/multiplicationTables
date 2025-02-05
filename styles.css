@@ -320,6 +320,23 @@ h2::before, h2::after {
     background: var(--primary-color);
 }
 
+/* Score Tracking */
+#scoreTracking {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1rem 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#correctAnswers {
+    color: #4CAF50;
+}
+
+#wrongAnswers {
+    color: #f44336;
+}
 
 .image-image {
     width: 100%;
