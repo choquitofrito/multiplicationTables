@@ -601,7 +601,16 @@ h2::after {
         font-size: 50px !important;
         /* make it transparent */
         opacity: 0.8 !important;
+        position: absolute;
+        bottom: -100px;
+        font-size: 70px;
+        animation: popUp 3s ease-in-out;
+        transform-origin: bottom center;
+        filter: drop-shadow(0 0 10px rgba(100, 100, 255, 0.5));
+        user-select: none;
+        opacity: 0.7;    
     }
+
     
 
 }
