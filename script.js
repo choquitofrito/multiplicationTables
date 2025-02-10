@@ -77,7 +77,7 @@ async function fetchPicture() {
         try {
             imgDisplay.innerHTML = '<div class="image-loading">Loading your celebration picture...</div>';
 
-            const randomNumber = Math.floor(Math.random() * 15) + 1;
+            const randomNumber = Math.floor(Math.random() * 30) + 1;
             console.log(randomNumber);
 
             const response = await fetch(`./themes/${themeSelector.value}_images/image_${randomNumber}.jpg`);
