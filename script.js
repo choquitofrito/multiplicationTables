@@ -154,7 +154,7 @@ function startGame() {
             timeElapsed--;
             timerDisplay.textContent = `Time left: ${timeElapsed}s`;
             if (timeElapsed <= 0) {
-                endGame();
+                endGame("countdown");
             }
         }, 1000);
     } else {
@@ -210,7 +210,7 @@ answerInput.addEventListener('keypress', (e) => {
 });
 
 // End the game
-function endGame(wasError = false) {
+function endGame(mode = "normal") {
     clearInterval(timerId);
     answerInput.disabled = true;
     startButton.style.display = 'inline-block';
@@ -220,9 +220,14 @@ function endGame(wasError = false) {
         questionDisplay.textContent = `You did not complete the ${tableSelect.value} times table in time! Try again!`;
         return;
     }
-    if (!wasError) {
+    else {
         const finalTime = timeElapsed;
-        questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
+        if (mode == "countdown") {
+            questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${countdownTime - finalTime} seconds 🎉`;
+        }
+        else {
+            questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
+        }
         checkAndSaveBestScore(finalTime);
         saveToHistory(finalTime);
         fetchPicture();
@@ -340,6 +345,7 @@ function updateProgress() {
     const progress = usedMultipliers.size;
     progressBar.style.width = `${(progress / totalQuestions) * 100}%`;
     progressText.textContent = `Progress: ${progress}/${totalQuestions}`;
+    console.log(progress, totalQuestions);
 }
 
 // Provide feedback
@@ -568,6 +574,8 @@ switchTheme(savedTheme);
 
 // Listen for theme changes
 themeSelector.addEventListener('change', (e) => {
+    // initialize celebration div
+    resetImgDisplay();
     switchTheme(e.target.value);
 });
 
@@ -605,16 +613,8 @@ function resetGame() {
 
 // Add event listeners for selects
 tableSelect.addEventListener('input', () => {
-    // if random mode, hide the progress bar. Otherwise, show it.
-    if (tableSelect.value === 'random') {
-        console.log("random");
-        progressBar.style.display = 'none';
-        progressText.style.display = 'none';
-    } else {
-        progressBar.style.display = 'block';
-        progressText.style.display = 'block';
-    }
-
+    // Reset game when table selection changes
+    resetGame();
 });
 
 modeSelector.addEventListener('input', () => {
