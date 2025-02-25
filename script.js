@@ -222,12 +222,7 @@ function endGame(mode = "normal") {
     }
     else {
         const finalTime = timeElapsed;
-        if (mode == "countdown") {
-            questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${countdownTime - finalTime} seconds 🎉`;
-        }
-        else {
-            questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
-        }
+        questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
         checkAndSaveBestScore(finalTime);
         saveToHistory(finalTime);
         fetchPicture();
