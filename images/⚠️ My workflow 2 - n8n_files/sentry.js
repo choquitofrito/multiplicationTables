@@ -1,1 +1,0 @@
-window.sentry={"dsn":"","environment":"development","release":"1.78.0"}
