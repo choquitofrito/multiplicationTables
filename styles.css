@@ -151,12 +151,25 @@ h2::after {
     font-weight: 700;
     transition: all 0.3s ease;
     box-shadow: 0 4px 0 var(--primary-color);
+    animation: pulseAttention 2s ease-in-out infinite;
+}
+
+@keyframes pulseAttention {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 0 var(--primary-color);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
 }
 
 #startButton:hover {
     background-color: var(--primary-color);
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.05);
     box-shadow: 0 6px 0 var(--primary-color);
+    animation: none;
 }
 
 #startButton:active {

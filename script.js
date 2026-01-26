@@ -71,26 +71,24 @@ async function fetchPicture() {
         }
     }
     else {
-
         // for the space and nature we'll get a random image from the appropriate folder
         // under themes
-        try {
-            imgDisplay.innerHTML = '<div class="image-loading">Loading your celebration picture...</div>';
+        imgDisplay.innerHTML = '<div class="image-loading">Loading your celebration picture...</div>';
 
-            const randomNumber = Math.floor(Math.random() * 30) + 1;
-            console.log(randomNumber);
+        const randomNumber = Math.floor(Math.random() * 30) + 1;
+        const img = document.createElement('img');
+        img.src = `./themes/${themeSelector.value}_images/image_${randomNumber}.jpg`;
+        img.className = 'image-image';
+        img.alt = 'Celebration image';
 
-            const response = await fetch(`./themes/${themeSelector.value}_images/image_${randomNumber}.jpg`);
-            console.log(`./themes/${themeSelector.value}/image_${randomNumber}.jpg`);
-            const img = document.createElement('img');
-            img.src = response.url;
-            img.className = 'image-image';
-            img.alt = 'Celebration image';
+        img.onload = () => {
             imgDisplay.innerHTML = '';
             imgDisplay.appendChild(img);
-        } catch (error) {
+        };
+
+        img.onerror = () => {
             imgDisplay.innerHTML = '<div class="image-loading">Failed to load image picture 😿</div>';
-        }
+        };
     }
 
 
@@ -124,6 +122,12 @@ function generateQuestion() {
         selectedTable = parseInt(tableSelect.value);
     }
 
+    // Safety check to prevent infinite loop
+    if (usedMultipliers.size >= 12) {
+        endGame();
+        return;
+    }
+
     do {
         currentMultiplier = Math.floor(Math.random() * 12) + 1;
     } while (usedMultipliers.has(currentMultiplier));
@@ -135,6 +139,13 @@ function generateQuestion() {
 
 // Start the game
 function startGame() {
+    // Check if we need to show the table selection modal first
+    if (tableSelect.value === 'random' && selectedTables.size === 0) {
+        initializeTablesGrid();
+        modal.show();
+        return;
+    }
+
     if (timerId) {
         clearInterval(timerId);
     }
@@ -154,11 +165,10 @@ function startGame() {
             timeElapsed--;
             timerDisplay.textContent = `Time left: ${timeElapsed}s`;
             if (timeElapsed <= 0) {
-                endGame("countdown");
+                endGame();
             }
         }, 1000);
     } else {
-
         timerId = setInterval(() => {
             timeElapsed = Math.floor((new Date() - startTime) / 1000);
             timerDisplay.textContent = `Time: ${timeElapsed}s`;
@@ -210,7 +220,7 @@ answerInput.addEventListener('keypress', (e) => {
 });
 
 // End the game
-function endGame(mode = "normal") {
+function endGame() {
     clearInterval(timerId);
     answerInput.disabled = true;
     startButton.style.display = 'inline-block';
@@ -221,7 +231,9 @@ function endGame(mode = "normal") {
         return;
     }
     else {
-        const finalTime = timeElapsed;
+        const mode = modeSelector.value;
+        // In countdown mode, timeElapsed is the remaining time, so we calculate actual time spent
+        const finalTime = mode === 'countdown' ? (countdownTime - timeElapsed) : timeElapsed;
         questionDisplay.textContent = `You completed the ${tableSelect.value} times table in ${finalTime} seconds 🎉`;
         checkAndSaveBestScore(finalTime);
         saveToHistory(finalTime);
@@ -271,8 +283,8 @@ function loadHistory() {
 
 // Check and save best score
 function checkAndSaveBestScore(time) {
-    const table = parseInt(tableSelect.value);
-    const key = `bestScore_table${table}`;
+    const tableValue = tableSelect.value;
+    const key = tableValue === 'random' ? 'bestScore_random' : `bestScore_table${parseInt(tableValue)}`;
     let currentBest = Number.MAX_VALUE;
     try {
         const stored = localStorage.getItem(key);
@@ -293,8 +305,8 @@ function checkAndSaveBestScore(time) {
 
 // Load and display best score
 function loadBestScore() {
-    const table = parseInt(tableSelect.value);
-    const key = `bestScore_table${table}`;
+    const tableValue = tableSelect.value;
+    const key = tableValue === 'random' ? 'bestScore_random' : `bestScore_table${parseInt(tableValue)}`;
     try {
         const stored = localStorage.getItem(key);
         if (stored) {
@@ -340,7 +352,6 @@ function updateProgress() {
     const progress = usedMultipliers.size;
     progressBar.style.width = `${(progress / totalQuestions) * 100}%`;
     progressText.textContent = `Progress: ${progress}/${totalQuestions}`;
-    console.log(progress, totalQuestions);
 }
 
 // Provide feedback
@@ -473,12 +484,6 @@ document.getElementById('saveTableSelection').addEventListener('click', () => {
     }
 
     modal.hide();
-    startButton.style.display = 'none';
-    restartButton.style.display = 'inline-block';
-    answerInput.disabled = false;
-    answerInput.value = '';
-    answerInput.focus();
-    generateQuestion();
     startGame();
 });
 
@@ -499,11 +504,11 @@ const themeElements = {
         { emoji: '🛰️', alt: 'Satellite' }
     ],
     nature: [
-        { emoji: '🌲', alt: 'Cute Wolf' },
-        { emoji: '🌳', alt: 'Cute Puss' },
-        { emoji: '🌴', alt: 'Cute Hamster' },
-        { emoji: '🌵', alt: 'Cute Bunny' },
-        { emoji: '🌱', alt: 'Cute Cat' }
+        { emoji: '🌲', alt: 'Pine Tree' },
+        { emoji: '🌳', alt: 'Tree' },
+        { emoji: '🌴', alt: 'Palm Tree' },
+        { emoji: '🌵', alt: 'Cactus' },
+        { emoji: '🌱', alt: 'Seedling' }
     ]
 
 
@@ -606,16 +611,8 @@ function resetGame() {
     loadBestScore();
 }
 
-// Add event listeners for selects
-tableSelect.addEventListener('input', () => {
-    // Reset game when table selection changes
-    resetGame();
-});
-
 modeSelector.addEventListener('input', () => {
-    console.log("change mode selector");
     resetGame();
-
 });
 
 // Add restart button handler
