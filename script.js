@@ -509,9 +509,14 @@ const themeElements = {
         { emoji: '🌴', alt: 'Palm Tree' },
         { emoji: '🌵', alt: 'Cactus' },
         { emoji: '🌱', alt: 'Seedling' }
+    ],
+    eighties: [
+        { emoji: '🕹️', alt: 'Joystick' },
+        { emoji: '🎮', alt: 'Game Controller' },
+        { emoji: '📼', alt: 'VHS Tape' },
+        { emoji: '🌴', alt: 'Palm Tree' },
+        { emoji: '⚡', alt: 'Lightning' }
     ]
-
-
 };
 
 // Current theme (can be changed)
@@ -519,7 +524,7 @@ let currentTheme = 'space';
 
 // Function to set the current theme
 function setTheme(theme) {
-    document.body.classList.remove('chibi-theme', 'space-theme', 'nature-theme');
+    document.body.classList.remove('chibi-theme', 'space-theme', 'nature-theme', 'eighties-theme');
     document.body.classList.add(`${theme}-theme`);
     localStorage.setItem('theme', theme);
 }

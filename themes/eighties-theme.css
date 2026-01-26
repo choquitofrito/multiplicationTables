@@ -1,0 +1,123 @@
+/* 80s Synthwave Theme - Neon retro aesthetic */
+:root {
+    /* Color variables - Synthwave palette */
+    --primary-color: #ff2975;
+    --primary-light: #f222ff;
+    --primary-lighter: rgba(255, 41, 117, 0.15);
+    --background-color: #0d0221;
+    --pattern-color: rgba(0, 208, 255, 0.1);
+    --text-color: #00d0ff;
+    --container-bg: rgba(13, 2, 33, 0.9);
+    --border-color: #f222ff;
+    --danger-color: #ff2975;
+    --danger-dark: #c4185a;
+
+    /* Typography */
+    --main-font: 'Quicksand', sans-serif;
+    --heading-shadow: 0 0 10px #ff2975, 0 0 20px #f222ff, 0 0 30px #8c1eff;
+
+    /* Spacing */
+    --container-padding: 25px;
+    --container-radius: 5px;
+
+    /* Decorative elements - 80s icons */
+    --heading-decoration: "🕹️";
+    --subheading-decoration: "📼";
+
+    /* Background - Synthwave gradient (no image needed) */
+    --background-image: linear-gradient(
+        180deg,
+        #0d0221 0%,
+        #150734 25%,
+        #261447 50%,
+        #43155e 70%,
+        #8c1eff 85%,
+        #f222ff 95%,
+        #ff2975 100%
+    );
+
+    /* Theme-specific overrides */
+    --input-bg: rgba(13, 2, 33, 0.95);
+    --focus-glow: rgba(0, 208, 255, 0.7);
+    --history-hover-bg: rgba(242, 34, 255, 0.3);
+    --history-hover-color: #6df1d8;
+    --clear-btn-bg: #8c1eff;
+    --clear-btn-border: #f222ff;
+    --clear-btn-radius: 5px;
+    --clear-btn-hover-bg: #f222ff;
+    --clear-btn-hover-transform: scale(1.05);
+    --clear-btn-hover-shadow: 0 0 20px rgba(242, 34, 255, 0.8), 0 0 40px rgba(140, 30, 255, 0.5);
+    --icon-btn-shadow: 0 0 10px rgba(0, 208, 255, 0.5);
+    --icon-btn-hover-shadow: 0 0 20px rgba(0, 208, 255, 0.8), 0 0 30px rgba(242, 34, 255, 0.5);
+    --element-glow: rgba(242, 34, 255, 0.8);
+    --loading-icon-before: "🎮";
+    --loading-icon-after: "🌴";
+}
+
+/* 80s-specific neon glow effects */
+body.eighties-theme h1,
+body.eighties-theme h2 {
+    animation: neonFlicker 3s ease-in-out infinite;
+}
+
+body.eighties-theme #question {
+    border-style: solid;
+    box-shadow: 0 0 10px rgba(242, 34, 255, 0.5), inset 0 0 10px rgba(0, 208, 255, 0.1);
+}
+
+body.eighties-theme #answer {
+    box-shadow: 0 0 5px rgba(0, 208, 255, 0.3);
+}
+
+body.eighties-theme #startButton {
+    background: linear-gradient(135deg, #ff2975 0%, #f222ff 50%, #8c1eff 100%);
+    box-shadow: 0 0 15px rgba(255, 41, 117, 0.5);
+}
+
+body.eighties-theme #startButton:hover {
+    box-shadow: 0 0 25px rgba(255, 41, 117, 0.8), 0 0 35px rgba(242, 34, 255, 0.5);
+}
+
+body.eighties-theme .container,
+body.eighties-theme .history-container,
+body.eighties-theme .image-container {
+    box-shadow: 0 0 20px rgba(140, 30, 255, 0.3), 0 0 40px rgba(13, 2, 33, 0.5);
+    border: 2px solid;
+    border-image: linear-gradient(135deg, #ff2975, #f222ff, #8c1eff, #00d0ff) 1;
+}
+
+/* Neon flicker animation */
+@keyframes neonFlicker {
+    0%, 100% {
+        text-shadow: 0 0 10px #ff2975, 0 0 20px #f222ff, 0 0 30px #8c1eff;
+    }
+    50% {
+        text-shadow: 0 0 5px #ff2975, 0 0 10px #f222ff, 0 0 15px #8c1eff;
+    }
+    52% {
+        text-shadow: 0 0 15px #ff2975, 0 0 25px #f222ff, 0 0 35px #8c1eff;
+    }
+    54% {
+        text-shadow: 0 0 10px #ff2975, 0 0 20px #f222ff, 0 0 30px #8c1eff;
+    }
+}
+
+/* Scanlines effect overlay */
+body.eighties-theme::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.3;
+}
